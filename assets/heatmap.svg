@@ -1,0 +1,258 @@
+<svg viewBox="0 0 900 294" width="900" height="294" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6-Month Contribution Heatmap">
+  <defs>
+    <pattern id="dots-heat" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.75" fill="#1C2230"/>
+    </pattern>
+  </defs>
+  <rect x="0.75" y="0.75" width="898.5" height="292.5" rx="16" fill="#0B0D12" stroke="#232938" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="897" height="291" rx="15" fill="url(#dots-heat)" opacity="0.75"/>
+  <text x="30" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#F8FAFC"><tspan fill="#FACC15">162</tspan> contributions in the last 6 months</text>
+  <text x="870" y="37" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#64748B">RASTER MATRIX · CELL = COMMITS / DAY</text>
+  <text x="64" y="114" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">Mon</text>
+  <text x="64" y="166" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">Wed</text>
+  <text x="64" y="218" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#64748B">Fri</text>
+  <text x="76" y="62" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">Jun</text>
+  <text x="166" y="62" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">Jul</text>
+  <text x="286" y="62" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">Aug</text>
+  <text x="436" y="62" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">Sep</text>
+  <text x="556" y="62" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">Oct</text>
+  <text x="676" y="62" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#94A3B8">Nov</text>
+  <rect x="76" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="76" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="76" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="76" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="76" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="76" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="76" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="106" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="106" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="106" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="106" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="106" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="106" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="106" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="136" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="136" y="100" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="148.0" y="114" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">4</text>
+  <rect x="136" y="126" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="148.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="136" y="152" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="148.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">3</text>
+  <rect x="136" y="178" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="148.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="136" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="136" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="166" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="166" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="166" y="126" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="178.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="166" y="152" width="24" height="21" rx="4" fill="#BE9713" stroke="#BE9713" stroke-width="0.8"/>
+  <text x="178.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">5</text>
+  <rect x="166" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="166" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="166" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="196" y="74" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="208.0" y="88" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">2</text>
+  <rect x="196" y="100" width="24" height="21" rx="4" fill="#FACC15" stroke="#FACC15" stroke-width="0.8"/>
+  <text x="208.0" y="114" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">10</text>
+  <rect x="196" y="126" width="24" height="21" rx="4" fill="#FACC15" stroke="#FACC15" stroke-width="0.8"/>
+  <text x="208.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">9</text>
+  <rect x="196" y="152" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="208.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">4</text>
+  <rect x="196" y="178" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="208.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">2</text>
+  <rect x="196" y="204" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="208.0" y="218" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">4</text>
+  <rect x="196" y="230" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="208.0" y="244" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">3</text>
+  <rect x="226" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="226" y="100" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="238.0" y="114" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="226" y="126" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="238.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="226" y="152" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="238.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">4</text>
+  <rect x="226" y="178" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="238.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="226" y="204" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="238.0" y="218" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">2</text>
+  <rect x="226" y="230" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="238.0" y="244" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="256" y="74" width="24" height="21" rx="4" fill="#BE9713" stroke="#BE9713" stroke-width="0.8"/>
+  <text x="268.0" y="88" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">5</text>
+  <rect x="256" y="100" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="268.0" y="114" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">2</text>
+  <rect x="256" y="126" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="268.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="256" y="152" width="24" height="21" rx="4" fill="#FACC15" stroke="#FACC15" stroke-width="0.8"/>
+  <text x="268.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">7</text>
+  <rect x="256" y="178" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="268.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">2</text>
+  <rect x="256" y="204" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="268.0" y="218" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">2</text>
+  <rect x="256" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="286" y="74" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="298.0" y="88" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">4</text>
+  <rect x="286" y="100" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="298.0" y="114" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">4</text>
+  <rect x="286" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="286" y="152" width="24" height="21" rx="4" fill="#FACC15" stroke="#FACC15" stroke-width="0.8"/>
+  <text x="298.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">7</text>
+  <rect x="286" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="286" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="286" y="230" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="298.0" y="244" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">4</text>
+  <rect x="316" y="74" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="328.0" y="88" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="316" y="100" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="328.0" y="114" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="316" y="126" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="328.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="316" y="152" width="24" height="21" rx="4" fill="#BE9713" stroke="#BE9713" stroke-width="0.8"/>
+  <text x="328.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">5</text>
+  <rect x="316" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="316" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="316" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="346" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="346" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="346" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="346" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="346" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="346" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="346" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="376" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="376" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="376" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="376" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="376" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="376" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="376" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="406" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="406" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="406" y="126" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="418.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="406" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="406" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="406" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="406" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="436" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="436" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="436" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="436" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="436" y="178" width="24" height="21" rx="4" fill="#FACC15" stroke="#FACC15" stroke-width="0.8"/>
+  <text x="448.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">9</text>
+  <rect x="436" y="204" width="24" height="21" rx="4" fill="#BE9713" stroke="#BE9713" stroke-width="0.8"/>
+  <text x="448.0" y="218" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">6</text>
+  <rect x="436" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="466" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="466" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="466" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="466" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="466" y="178" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="478.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">4</text>
+  <rect x="466" y="204" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="478.0" y="218" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">3</text>
+  <rect x="466" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="496" y="74" width="24" height="21" rx="4" fill="#FACC15" stroke="#FACC15" stroke-width="0.8"/>
+  <text x="508.0" y="88" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">8</text>
+  <rect x="496" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="496" y="126" width="24" height="21" rx="4" fill="#BE9713" stroke="#BE9713" stroke-width="0.8"/>
+  <text x="508.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">6</text>
+  <rect x="496" y="152" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="508.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="496" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="496" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="496" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="526" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="526" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="526" y="126" width="24" height="21" rx="4" fill="#765E13" stroke="#765E13" stroke-width="0.8"/>
+  <text x="538.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">3</text>
+  <rect x="526" y="152" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="538.0" y="166" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="526" y="178" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="538.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="526" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="526" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="556" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="556" y="100" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="568.0" y="114" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="556" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="556" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="556" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="556" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="556" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="586" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="586" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="586" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="586" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="586" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="586" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="586" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="616" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="616" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="616" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="616" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="616" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="616" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="616" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="646" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="646" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="646" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="646" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="646" y="178" width="24" height="21" rx="4" fill="#BE9713" stroke="#BE9713" stroke-width="0.8"/>
+  <text x="658.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">5</text>
+  <rect x="646" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="646" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="676" y="74" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="688.0" y="88" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="676" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="676" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="676" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="676" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="676" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="676" y="230" width="24" height="21" rx="4" fill="#BE9713" stroke="#BE9713" stroke-width="0.8"/>
+  <text x="688.0" y="244" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0B0D12">6</text>
+  <rect x="706" y="74" width="24" height="21" rx="4" fill="#3D3210" stroke="#2A2410" stroke-width="0.8"/>
+  <text x="718.0" y="88" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDE68A">1</text>
+  <rect x="706" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="706" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="706" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="706" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="706" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="706" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="736" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="736" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="736" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="736" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="736" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="736" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="736" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="766" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="766" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="766" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="766" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="766" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="766" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="766" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="796" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="796" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="796" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="796" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="796" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="796" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="796" y="230" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="826" y="74" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="826" y="100" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="826" y="126" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="826" y="152" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="826" y="178" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <rect x="826" y="204" width="24" height="21" rx="4" fill="#151922" stroke="#1C2230" stroke-width="0.8"/>
+  <text x="76" y="274" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#64748B">contributions per day</text>
+  <text x="716" y="274" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#64748B">Less</text>
+  <rect x="726" y="264" width="12" height="12" rx="3" fill="#151922"/>
+  <rect x="744" y="264" width="12" height="12" rx="3" fill="#3D3210"/>
+  <rect x="762" y="264" width="12" height="12" rx="3" fill="#765E13"/>
+  <rect x="780" y="264" width="12" height="12" rx="3" fill="#BE9713"/>
+  <rect x="798" y="264" width="12" height="12" rx="3" fill="#FACC15"/>
+  <text x="822" y="274" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#64748B">more</text>
+</svg>
