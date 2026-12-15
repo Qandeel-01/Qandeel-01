@@ -24,11 +24,11 @@
 <summary>Recent GitHub Activity</summary>
 
 <!--START_SECTION:activity-->
-1. 🎉 Merged PR [#1](https://github.com/Qandeel-01/SVHN-Digit-Recognition-with-CNNs/pull/1) in [Qandeel-01/SVHN-Digit-Recognition-with-CNNs](https://github.com/Qandeel-01/SVHN-Digit-Recognition-with-CNNs)
-2. 💪 Opened PR [#1](https://github.com/Qandeel-01/pull-shark/pull/1) in [Qandeel-01/pull-shark](https://github.com/Qandeel-01/pull-shark)
-3. 🎉 Merged PR [#546](https://github.com/opengeos/segment-geospatial/pull/546) in [opengeos/segment-geospatial](https://github.com/opengeos/segment-geospatial)
-4. 🎉 Merged PR [#1343](https://github.com/opengeos/leafmap/pull/1343) in [opengeos/leafmap](https://github.com/opengeos/leafmap)
-5. 🗣 Commented on [#1343](https://github.com/opengeos/leafmap/pull/1343#issuecomment-5084499903) in [opengeos/leafmap](https://github.com/opengeos/leafmap)
+1. 💪 Opened PR [#9](https://github.com/Qandeel-01/Athire/pull/9) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
+2. 🎉 Merged PR [#8](https://github.com/Qandeel-01/Athire/pull/8) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
+3. 💪 Opened PR [#8](https://github.com/Qandeel-01/Athire/pull/8) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
+4. 🎉 Merged PR [#7](https://github.com/Qandeel-01/Athire/pull/7) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
+5. 💪 Opened PR [#7](https://github.com/Qandeel-01/Athire/pull/7) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
 <!--END_SECTION:activity-->
 
 </details>
