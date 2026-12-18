@@ -23,8 +23,8 @@
   <text x="60.0" y="117.5" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" fill="#6B6B6B">20</text>
   <line x1="70.0" y1="74.0" x2="862.0" y2="74.0" stroke="#1C1C1C"/>
   <text x="60.0" y="77.0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" fill="#6B6B6B">27</text>
-  <polygon points="70.0,236.0 70.0,200.0 89.3,230.0 108.6,236.0 128.0,236.0 147.3,236.0 166.6,236.0 185.9,236.0 205.2,236.0 224.5,236.0 243.9,236.0 263.2,236.0 282.5,236.0 301.8,236.0 321.1,236.0 340.4,236.0 359.8,236.0 379.1,236.0 398.4,236.0 417.7,236.0 437.0,236.0 456.3,236.0 475.7,236.0 495.0,236.0 514.3,236.0 533.6,236.0 552.9,236.0 572.2,236.0 591.6,236.0 610.9,236.0 630.2,236.0 649.5,236.0 668.8,236.0 688.1,236.0 707.5,236.0 726.8,230.0 746.1,236.0 765.4,236.0 784.7,230.0 804.0,74.0 823.4,170.0 842.7,110.0 862.0,200.0 862.0,236.0" fill="url(#hatch)"/>
-  <polyline points="70.0,200.0 89.3,230.0 108.6,236.0 128.0,236.0 147.3,236.0 166.6,236.0 185.9,236.0 205.2,236.0 224.5,236.0 243.9,236.0 263.2,236.0 282.5,236.0 301.8,236.0 321.1,236.0 340.4,236.0 359.8,236.0 379.1,236.0 398.4,236.0 417.7,236.0 437.0,236.0 456.3,236.0 475.7,236.0 495.0,236.0 514.3,236.0 533.6,236.0 552.9,236.0 572.2,236.0 591.6,236.0 610.9,236.0 630.2,236.0 649.5,236.0 668.8,236.0 688.1,236.0 707.5,236.0 726.8,230.0 746.1,236.0 765.4,236.0 784.7,230.0 804.0,74.0 823.4,170.0 842.7,110.0 862.0,200.0" stroke="#F5F5F5" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="70.0,236.0 70.0,200.0 89.3,230.0 108.6,236.0 128.0,236.0 147.3,236.0 166.6,236.0 185.9,236.0 205.2,236.0 224.5,236.0 243.9,236.0 263.2,236.0 282.5,236.0 301.8,236.0 321.1,236.0 340.4,236.0 359.8,236.0 379.1,236.0 398.4,236.0 417.7,236.0 437.0,236.0 456.3,236.0 475.7,236.0 495.0,236.0 514.3,236.0 533.6,236.0 552.9,236.0 572.2,236.0 591.6,236.0 610.9,236.0 630.2,236.0 649.5,236.0 668.8,236.0 688.1,236.0 707.5,236.0 726.8,230.0 746.1,236.0 765.4,236.0 784.7,230.0 804.0,74.0 823.4,170.0 842.7,110.0 862.0,194.0 862.0,236.0" fill="url(#hatch)"/>
+  <polyline points="70.0,200.0 89.3,230.0 108.6,236.0 128.0,236.0 147.3,236.0 166.6,236.0 185.9,236.0 205.2,236.0 224.5,236.0 243.9,236.0 263.2,236.0 282.5,236.0 301.8,236.0 321.1,236.0 340.4,236.0 359.8,236.0 379.1,236.0 398.4,236.0 417.7,236.0 437.0,236.0 456.3,236.0 475.7,236.0 495.0,236.0 514.3,236.0 533.6,236.0 552.9,236.0 572.2,236.0 591.6,236.0 610.9,236.0 630.2,236.0 649.5,236.0 668.8,236.0 688.1,236.0 707.5,236.0 726.8,230.0 746.1,236.0 765.4,236.0 784.7,230.0 804.0,74.0 823.4,170.0 842.7,110.0 862.0,194.0" stroke="#F5F5F5" stroke-width="1.6" stroke-linejoin="round"/>
   <circle cx="70.0" cy="200.0" r="2.4" fill="#0A0A0A" stroke="#F5F5F5" stroke-width="1.2"/>
   <circle cx="89.3" cy="230.0" r="2.4" fill="#0A0A0A" stroke="#F5F5F5" stroke-width="1.2"/>
   <circle cx="726.8" cy="230.0" r="2.4" fill="#0A0A0A" stroke="#F5F5F5" stroke-width="1.2"/>
@@ -32,7 +32,7 @@
   <circle cx="804.0" cy="74.0" r="2.4" fill="#0A0A0A" stroke="#F5F5F5" stroke-width="1.2"/>
   <circle cx="823.4" cy="170.0" r="2.4" fill="#0A0A0A" stroke="#F5F5F5" stroke-width="1.2"/>
   <circle cx="842.7" cy="110.0" r="2.4" fill="#0A0A0A" stroke="#F5F5F5" stroke-width="1.2"/>
-  <circle cx="862.0" cy="200.0" r="2.4" fill="#0A0A0A" stroke="#F5F5F5" stroke-width="1.2"/>
+  <circle cx="862.0" cy="194.0" r="2.4" fill="#0A0A0A" stroke="#F5F5F5" stroke-width="1.2"/>
   <line x1="804.0" y1="74.0" x2="804.0" y2="66.0" stroke="#FACC15" stroke-dasharray="2 2"/>
   <circle cx="804.0" cy="74.0" r="4" fill="#FACC15"/>
   <text x="796.0" y="70.0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FACC15">PEAK 27 · 15 DEC</text>
@@ -52,5 +52,5 @@
   <text x="862.0" y="254.0" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" fill="#6B6B6B">Dec 18</text>
   <text x="70.0" y="278" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#D4D4D4">A</text>
   <text x="862.0" y="278" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#D4D4D4">A′</text>
-  <text x="466.0" y="278" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#6B6B6B">74 CONTRIBUTIONS ALONG TRANSECT</text>
+  <text x="466.0" y="278" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#6B6B6B">75 CONTRIBUTIONS ALONG TRANSECT</text>
 </svg>
