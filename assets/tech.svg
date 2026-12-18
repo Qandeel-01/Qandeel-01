@@ -1,0 +1,65 @@
+<svg viewBox="0 0 900 108" width="900" height="108" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Technologies: Python, JavaScript, TypeScript, HTML, CSS, Jupyter, GDAL, QGIS, Earth Engine, leafmap, segment-geospatial, earthaccess, GeoTIFF, TensorFlow, PyTorch, SAM, NeRF, React, Node.js, Docker, Git">
+  <rect x="184.5" y="2.0" width="77" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="196.5" y="13.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="209.5" y="19.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">PYTHON</text>
+  <rect x="269.5" y="2.0" width="106" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="281.5" y="13.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="294.5" y="19.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">JAVASCRIPT</text>
+  <rect x="383.5" y="2.0" width="106" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="395.5" y="13.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="408.5" y="19.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">TYPESCRIPT</text>
+  <rect x="497.5" y="2.0" width="63" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="509.5" y="13.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="522.5" y="19.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">HTML</text>
+  <rect x="568.5" y="2.0" width="55" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="580.5" y="13.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="593.5" y="19.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">CSS</text>
+  <rect x="631.5" y="2.0" width="84" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="643.5" y="13.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="656.5" y="19.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">JUPYTER</text>
+  <rect x="80.0" y="40.0" width="63" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="92.0" y="51.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="105.0" y="57.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">GDAL</text>
+  <rect x="151.0" y="40.0" width="63" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="163.0" y="51.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="176.0" y="57.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">QGIS</text>
+  <rect x="222.0" y="40.0" width="121" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="234.0" y="51.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="247.0" y="57.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">EARTH ENGINE</text>
+  <rect x="351.0" y="40.0" width="84" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="363.0" y="51.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="376.0" y="57.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">LEAFMAP</text>
+  <rect x="443.0" y="40.0" width="164" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="455.0" y="51.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="468.0" y="57.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">SEGMENT-GEOSPATIAL</text>
+  <rect x="615.0" y="40.0" width="113" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="627.0" y="51.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="640.0" y="57.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">EARTHACCESS</text>
+  <rect x="736.0" y="40.0" width="84" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="748.0" y="51.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="761.0" y="57.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">GEOTIFF</text>
+  <rect x="125.0" y="78.0" width="106" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="137.0" y="89.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="150.0" y="95.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">TENSORFLOW</text>
+  <rect x="239.0" y="78.0" width="84" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="251.0" y="89.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="264.0" y="95.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">PYTORCH</text>
+  <rect x="331.0" y="78.0" width="55" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="343.0" y="89.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="356.0" y="95.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">SAM</text>
+  <rect x="394.0" y="78.0" width="63" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="406.0" y="89.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="419.0" y="95.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">NERF</text>
+  <rect x="465.0" y="78.0" width="70" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="477.0" y="89.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="490.0" y="95.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">REACT</text>
+  <rect x="543.0" y="78.0" width="84" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="555.0" y="89.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="568.0" y="95.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">NODE.JS</text>
+  <rect x="635.0" y="78.0" width="77" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="647.0" y="89.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="660.0" y="95.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">DOCKER</text>
+  <rect x="720.0" y="78.0" width="55" height="28" rx="5" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <rect x="732.0" y="89.0" width="6" height="6" fill="#5E5E5E"/>
+  <text x="745.0" y="95.6" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#F5F5F5">GIT</text>
+</svg>

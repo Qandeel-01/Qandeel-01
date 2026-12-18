@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate spatial-themed SVG profile cards for Qandeel-01's GitHub README."""
+"""Generate the monochrome, spatial-themed SVG cards for Qandeel-01's GitHub README.
+
+Palette: black + grayscale, with ONE accent colour (ACCENT). Change ACCENT to re-theme everything.
+"""
 
 from __future__ import annotations
 
@@ -8,6 +11,7 @@ import datetime as dt
 import json
 import math
 import os
+import random
 import re
 import urllib.error
 import urllib.request
@@ -19,35 +23,30 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT_DIR / "assets"
 CACHE_PATH = ROOT_DIR / "scripts" / "snapshot.json"
 
+ACCENT = "#FACC15"  # the single contrast colour
+
 THEME = {
-    "bg": "#0B0D12",
-    "surface": "#121620",
-    "surface_alt": "#161B26",
-    "border": "#232938",
-    "border_subtle": "#1A202C",
-    "text": "#F8FAFC",
-    "text_muted": "#94A3B8",
-    "text_dim": "#64748B",
-    "yellow": "#FACC15",
-    "yellow_dark": "#0B0D12",
-    "crimson": "#F43F5E",
-    "cyan": "#38BDF8",
-    "violet": "#A855F7",
-    "emerald": "#22C55E",
-    "heat": ["#151922", "#3D3210", "#765E13", "#BE9713", "#FACC15"],
+    "bg": "#0A0A0A",
+    "surface": "#111111",
+    "surface_alt": "#161616",
+    "border": "#262626",
+    "border_subtle": "#1C1C1C",
+    "dots": "#1E1E1E",
+    "text": "#F5F5F5",
+    "text_soft": "#D4D4D4",
+    "text_muted": "#A3A3A3",
+    "text_dim": "#6B6B6B",
+    "faint": "#3A3A3A",
+    "accent": ACCENT,
+    "on_accent": "#0A0A0A",
+    "heat": ["#161616", "#333333", "#5E5E5E", "#A3A3A3", ACCENT],
 }
 
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONT_MONO = "ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace"
 
-LANG_COLORS = {
-    "Python": "#38BDF8",
-    "JavaScript": "#FACC15",
-    "Jupyter Notebook": "#F97316",
-    "TypeScript": "#60A5FA",
-    "HTML": "#F43F5E",
-    "CSS": "#A855F7",
-}
+# Languages are ranked, not hued: brightest = largest share.
+LANG_SHADES = ["#F5F5F5", "#A3A3A3", "#5E5E5E"]
 
 OS_PRS = [
     ("leafmap", "PR #1343"),
@@ -56,13 +55,21 @@ OS_PRS = [
 ]
 
 PROJECTS = [
-    ("SIGMA", THEME["yellow"], "Geodetic WiFi indoor localization via multipath & error ellipses"),
-    ("BLACK-SKY-SENTINEL", THEME["crimson"], "Real-time satellite risk intelligence & orbital web dashboard"),
-    ("BUILDING FOOTPRINT ML", THEME["cyan"], "Semantic segmentation on GeoTIFF imagery (TensorFlow / GDAL)"),
-    ("ML CROP YIELD", "#94A3B8", "Agricultural sensor feature engineering & classification pipeline"),
-    ("ATHIRE", "#94A3B8", "Full-stack job portal with REST API & JWT auth (React / Node)"),
-    ("PY-RUNNER", "#94A3B8", "Lightweight 2D Python game engine with scene & sprite loop"),
+    ("SIGMA", True, "Geodetic WiFi indoor localization via multipath & error ellipses"),
+    ("BLACK-SKY-SENTINEL", False, "Real-time satellite risk intelligence & orbital web dashboard"),
+    ("BUILDING FOOTPRINT ML", False, "Semantic segmentation on GeoTIFF imagery (TensorFlow / GDAL)"),
+    ("ML CROP YIELD", False, "Agricultural sensor feature engineering & classification pipeline"),
+    ("ATHIRE", False, "Full-stack job portal with REST API & JWT auth (React / Node)"),
+    ("PY-RUNNER", False, "Lightweight 2D Python game engine with scene & sprite loop"),
 ]
+
+TECH_ROWS = [
+    ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "Jupyter"],
+    ["GDAL", "QGIS", "Earth Engine", "leafmap", "segment-geospatial", "earthaccess", "GeoTIFF"],
+    ["TensorFlow", "PyTorch", "SAM", "NeRF", "React", "Node.js", "Docker", "Git"],
+]
+
+HOME = (30.37, 69.35)  # lat, lon pin on the locator globe
 
 MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 MONTH_FULL = [
@@ -209,9 +216,13 @@ def collect_data(username: str, offline: bool) -> dict:
 
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     try:
+        days, year_total = [], 0
         if token:
-            days, year_total = fetch_contributions_graphql(username, token)
-        else:
+            try:
+                days, year_total = fetch_contributions_graphql(username, token)
+            except (urllib.error.URLError, RuntimeError, KeyError, TypeError) as exc:
+                print(f"[warn] GraphQL fetch failed ({exc}); falling back to HTML calendar.")
+        if not days:
             days, year_total = fetch_contributions_html(username)
         repo_stats = fetch_repo_stats(username, token)
         payload = {
@@ -308,8 +319,13 @@ def compute_metrics(payload: dict) -> dict:
         "weeks": weeks,
         "gen_label": gen_label,
         "repo_stats": payload["repo_stats"],
+        "recent": [(d["date"], d["count"]) for d in days[-42:]],
     }
 
+
+# ---------------------------------------------------------------------------
+# Drawing helpers
+# ---------------------------------------------------------------------------
 
 def iso_pt(
     u: float,
@@ -330,23 +346,35 @@ def fmt_pts(pts: list[tuple[float, float]]) -> str:
     return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 
 
+def gray(t: float, lo: int = 0x22, hi: int = 0xD4) -> str:
+    t = min(max(t, 0.0), 1.0)
+    g = int(round(lo + (hi - lo) * t))
+    return f"#{g:02X}{g:02X}{g:02X}"
+
+
+def svg_open(width: int, height: int, title: str) -> str:
+    return (
+        f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" fill="none" '
+        f'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">'
+    )
+
+
 def card_shell(width: int, height: int, title: str, pattern_id: str) -> list[str]:
     return [
-        f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" fill="none" '
-        f'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(title)}">',
+        svg_open(width, height, title),
         "  <defs>",
         f'    <pattern id="{pattern_id}" width="22" height="22" patternUnits="userSpaceOnUse">',
-        '      <circle cx="2" cy="2" r="0.75" fill="#1C2230"/>',
+        f'      <circle cx="2" cy="2" r="0.75" fill="{THEME["dots"]}"/>',
         "    </pattern>",
         "  </defs>",
-        f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="16" '
+        f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="14" '
         f'fill="{THEME["bg"]}" stroke="{THEME["border"]}" stroke-width="1.5"/>',
-        f'  <rect x="1.5" y="1.5" width="{width - 3}" height="{height - 3}" rx="15" '
-        f'fill="url(#{pattern_id})" opacity="0.75"/>',
+        f'  <rect x="1.5" y="1.5" width="{width - 3}" height="{height - 3}" rx="13" '
+        f'fill="url(#{pattern_id})" opacity="0.8"/>',
     ]
 
 
-def reticle(x: float, y: float, size: float = 4.5, color: str = "#334155") -> str:
+def reticle(x: float, y: float, size: float = 4.5, color: str = "#3A3A3A") -> str:
     return (
         f'<g stroke="{color}" stroke-width="1">'
         f'<line x1="{x - size:.1f}" y1="{y:.1f}" x2="{x + size:.1f}" y2="{y:.1f}"/>'
@@ -355,533 +383,562 @@ def reticle(x: float, y: float, size: float = 4.5, color: str = "#334155") -> st
     )
 
 
+def corner_reticles(w: int, h: int) -> list[str]:
+    return ["  " + reticle(rx, ry) for rx, ry in [(16, 16), (w - 16, 16), (16, h - 16), (w - 16, h - 16)]]
+
+
+def card_title(text: str, meta: str, w: int) -> list[str]:
+    return [
+        f'  <text x="30" y="38" font-family="{FONT_MONO}" font-size="15" font-weight="700" '
+        f'letter-spacing="0.4" fill="{THEME["text"]}">{text}</text>',
+        f'  <text x="{w - 30}" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="10" '
+        f'letter-spacing="1.2" fill="{THEME["text_dim"]}">{esc(meta)}</text>',
+    ]
+
+
+def chip_width(label: str) -> int:
+    return int(len(label) * 7.25 + 34)
+
+
+def chip(x: float, y: float, label: str, highlight: bool = False, h: int = 28) -> list[str]:
+    w = chip_width(label)
+    sq = THEME["accent"] if highlight else "#5E5E5E"
+    return [
+        f'  <rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="{h}" rx="5" fill="{THEME["surface"]}" '
+        f'stroke="{THEME["border"]}" stroke-width="1"/>',
+        f'  <rect x="{x + 12:.1f}" y="{y + h / 2 - 3:.1f}" width="6" height="6" fill="{sq}"/>',
+        f'  <text x="{x + 25:.1f}" y="{y + h / 2 + 3.6:.1f}" font-family="{FONT_MONO}" font-size="10.5" '
+        f'font-weight="700" letter-spacing="1.2" fill="{THEME["text"]}">{esc(label.upper())}</text>',
+    ]
+
+
+# ---------------------------------------------------------------------------
+# Hero: monochrome ridgeline terrain with a winding accent river
+# ---------------------------------------------------------------------------
+
 def build_hero_svg() -> str:
-    w, h = 900, 290
-    lines = card_shell(w, h, "Qandeel Fatima — Geoinformatics & Geospatial AI Engineer", "dots-hero")
-
-    # Corner reticles
-    for rx, ry in [(16, 16), (w - 16, 16), (16, h - 16), (w - 16, h - 16)]:
-        lines.append("  " + reticle(rx, ry))
-
-    # Top coordinate telemetry
-    lines.append(
-        f'  <text x="36" y="30" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.6" '
-        f'fill="{THEME["text_dim"]}">CRS: EPSG:4326 · WGS84 · 30.37° N · PAKISTAN</text>'
-    )
-
-    # Tilted yellow corner site badge
-    lines.extend(
-        [
-            '  <g transform="translate(778, 36) rotate(-3)">',
-            f'    <rect x="-92" y="-15" width="184" height="30" rx="8" fill="{THEME["yellow"]}"/>',
-            f'    <text x="0" y="4" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" '
-            f'font-weight="700" fill="{THEME["yellow_dark"]}">qandeel-fatima.vercel.app</text>',
-            "  </g>",
-        ]
-    )
-
-    # Spatial emblem (isometric cube + geodetic reticle)
-    lines.extend(
-        [
-            f'  <rect x="36" y="54" width="54" height="54" rx="12" fill="{THEME["surface"]}" '
-            f'stroke="{THEME["border"]}" stroke-width="1.2"/>',
-            '  <g transform="translate(63, 81)">',
-            '    <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" stroke="#E2E8F0" stroke-width="1.6" fill="none"/>',
-            '    <polyline points="-14,-8 0,0 14,-8" stroke="#94A3B8" stroke-width="1.2" fill="none"/>',
-            '    <line x1="0" y1="0" x2="0" y2="16" stroke="#94A3B8" stroke-width="1.2"/>',
-            f'    <circle cx="0" cy="0" r="3.2" fill="{THEME["yellow"]}"/>',
-            "  </g>",
-        ]
-    )
-
-    # Headline: Hi, I'm [Qandeel]
-    lines.extend(
-        [
-            f'  <text x="104" y="94" font-family="{FONT_SANS}" font-size="38" font-weight="800" '
-            f'letter-spacing="-0.8" fill="{THEME["text"]}">Hi, I&apos;m</text>',
-            f'  <rect x="234" y="54" width="178" height="52" rx="10" fill="{THEME["yellow"]}"/>',
-            f'  <text x="323" y="93" text-anchor="middle" font-family="{FONT_SANS}" font-size="36" font-weight="800" '
-            f'letter-spacing="-0.8" fill="{THEME["yellow_dark"]}">Qandeel</text>',
-        ]
-    )
-
-    # Tagline
-    lines.extend(
-        [
-            f'  <text x="36" y="138" font-family="{FONT_SANS}" font-size="14.5" font-weight="500" '
-            f'fill="#CBD5E1">Geoinformatics &amp; Geospatial AI Engineer · Full-Stack Developer.</text>',
-            f'  <text x="36" y="160" font-family="{FONT_SANS}" font-size="13" '
-            f'fill="{THEME["text_muted"]}">Building SIGMA, NeRF 3D change detection &amp; Earth Observation pipelines.</text>',
-        ]
-    )
-
-    # Pill tags
-    pills = [
-        ("geoinformatics", True, 114),
-        ("geodesy · SIGMA", False, 124),
-        ("remote sensing · EO", False, 140),
-        ("opengeos · OSS", False, 112),
-    ]
-    px = 36
-    py = 186
-    for label, highlighted, pw in pills:
-        stroke = THEME["yellow"] if highlighted else THEME["border"]
-        fill = "#19170B" if highlighted else THEME["surface"]
-        tcolor = THEME["yellow"] if highlighted else "#CBD5E1"
-        lines.extend(
-            [
-                f'  <rect x="{px}" y="{py}" width="{pw}" height="26" rx="13" fill="{fill}" stroke="{stroke}" stroke-width="1.1"/>',
-                f'  <text x="{px + pw / 2:.1f}" y="{py + 16.5}" text-anchor="middle" font-family="{FONT_MONO}" '
-                f'font-size="10.5" fill="{tcolor}">{esc(label)}</text>',
-            ]
-        )
-        px += pw + 9
-
-    # Cartographic scale bar bottom-left
-    lines.extend(
-        [
-            '  <g transform="translate(36, 248)">',
-            f'    <rect x="0" y="0" width="28" height="4" fill="{THEME["yellow"]}"/>',
-            '    <rect x="28" y="0" width="28" height="4" fill="#334155"/>',
-            '    <rect x="56" y="0" width="28" height="4" fill="#E2E8F0"/>',
-            '    <rect x="84" y="0" width="28" height="4" fill="#334155"/>',
-            f'    <text x="0" y="15" font-family="{FONT_MONO}" font-size="9" fill="{THEME["text_dim"]}">0</text>',
-            f'    <text x="56" y="15" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" fill="{THEME["text_dim"]}">50</text>',
-            f'    <text x="112" y="15" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{THEME["text_dim"]}">100 km</text>',
-            f'    <text x="128" y="6" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1" fill="{THEME["text_dim"]}">SCALE 1:250,000 · QANDEEL-01</text>',
-            "  </g>",
-        ]
-    )
-
-    # Right side: Exploded Isometric 5-Layer GIS Stack (inspired by Image 1)
-    cx_stack, cy_base = 730.0, 232.0
-    dz = 32.0
-    ux, uy, vx, vy = 58.0, 20.0, 58.0, 20.0
-
-    layer_specs = [
-        ("CONTOURS", "#475569", "#0E121B"),
-        ("HYDROGRAPHY", THEME["crimson"], "#140D13"),
-        ("NETWORK", "#64748B", "#10141E"),
-        ("BUILDINGS", "#94A3B8", "#111622"),
-        ("AOI / VECTOR", "#E2E8F0", "#131926"),
+    w, h = 900, 320
+    out = card_shell(w, h, "Welcome to Qandeel's GitHub — Geoinformatics & Geospatial AI", "dots-hero")
+    out += [
+        "  <defs>",
+        f'    <clipPath id="hero-clip"><rect x="1.5" y="1.5" width="{w - 3}" height="{h - 3}" rx="13"/></clipPath>',
+        '    <linearGradient id="hero-haze" x1="0" y1="0" x2="0" y2="1">',
+        f'      <stop offset="0" stop-color="{THEME["bg"]}" stop-opacity="0"/>',
+        '      <stop offset="1" stop-color="#1A1A1A" stop-opacity="0.9"/>',
+        "    </linearGradient>",
+        "  </defs>",
+        '  <g clip-path="url(#hero-clip)">',
     ]
 
-    # Vertical corner frame rails (subtle)
-    for cu, cv in [(-1, -1), (1, -1), (1, 1), (-1, 1)]:
-        bx, by = iso_pt(cu, cv, 0, cx_stack, cy_base, ux, uy, vx, vy)
-        tx, ty = iso_pt(cu, cv, 4 * dz, cx_stack, cy_base, ux, uy, vx, vy)
-        lines.append(
-            f'  <line x1="{bx:.1f}" y1="{by:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" '
-            f'stroke="#1E2533" stroke-width="0.9" stroke-dasharray="2 3"/>'
+    horizon = 168.0
+    rng = random.Random(42)
+    for _ in range(46):
+        sx, sy = rng.uniform(20, w - 20), rng.uniform(14, horizon - 18)
+        r = rng.choice([0.6, 0.6, 0.8, 1.1])
+        out.append(f'    <circle cx="{sx:.1f}" cy="{sy:.1f}" r="{r}" fill="{gray(rng.uniform(0.1, 0.45))}"/>')
+
+    # Haze band just above the horizon
+    out.append(f'    <rect x="0" y="{horizon - 50}" width="{w}" height="52" fill="url(#hero-haze)"/>')
+
+    # Orbit arc + animated satellite
+    orbit = f"M 40 {horizon - 4} Q 450 -40 860 {horizon - 4}"
+    out += [
+        f'    <path d="{orbit}" stroke="#2A2A2A" stroke-width="1" stroke-dasharray="3 5"/>',
+        f'    <circle r="2.6" fill="{THEME["accent"]}">',
+        f'      <animateMotion dur="26s" repeatCount="indefinite" path="{orbit}"/>',
+        "    </circle>",
+    ]
+
+    rows = 38
+
+    def river_x(t: float) -> float:
+        return 450 + 150 * math.sin(t * 7.2 + 0.4) * (0.25 + 0.75 * t)
+
+    def base_y(t: float) -> float:
+        return horizon + (h - horizon + 70) * (t ** 1.75)
+
+    def ridge_h(x: float, i: int, t: float) -> float:
+        amp = 3 + 52 * t ** 1.15
+        s = (
+            0.55 * math.sin(x * 0.0105 + i * 0.37)
+            + 0.30 * math.sin(x * 0.026 - i * 0.61 + 1.3)
+            + 0.15 * math.sin(x * 0.061 + i * 1.17)
         )
+        val = amp * (0.5 + 0.5 * s)
+        width = 12 + 70 * t
+        carve = math.exp(-(((x - river_x(t)) / width) ** 2))
+        return val * (1 - 0.94 * carve)
 
-    for idx, (lname, edge_col, fill_col) in enumerate(layer_specs):
-        z = idx * dz
-        corners = [
-            iso_pt(-1, -1, z, cx_stack, cy_base, ux, uy, vx, vy),
-            iso_pt(1, -1, z, cx_stack, cy_base, ux, uy, vx, vy),
-            iso_pt(1, 1, z, cx_stack, cy_base, ux, uy, vx, vy),
-            iso_pt(-1, 1, z, cx_stack, cy_base, ux, uy, vx, vy),
-        ]
-        lines.append(
-            f'  <polygon points="{fmt_pts(corners)}" fill="{fill_col}" fill-opacity="0.86" '
-            f'stroke="{edge_col}" stroke-width="1"/>'
+    river_pts: list[tuple[float, float, float]] = []
+    for i in range(rows):
+        t = i / (rows - 1)
+        by = base_y(t)
+        pts = [(x, by - ridge_h(x, i, t)) for x in range(-10, w + 15, 5)]
+        poly = pts + [(w + 10, h + 80), (-10, h + 80)]
+        out.append(
+            f'    <polygon points="{fmt_pts(poly)}" fill="{THEME["bg"]}" stroke="{gray(t ** 1.25, 0x1C, 0xC4)}" '
+            f'stroke-width="{0.7 + 0.7 * t:.2f}" stroke-linejoin="round"/>'
         )
+        rx = river_x(t)
+        ry = by - ridge_h(rx, i, t)
+        river_pts.append((rx, ry, t))
+        if i >= 1:
+            (x0, y0, _), (x1, y1, t1) = river_pts[-2], river_pts[-1]
+            rw = 0.9 + 6.5 * t1 ** 1.4
+            out.append(
+                f'    <line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{THEME["accent"]}" '
+                f'stroke-width="{rw * 2.6:.1f}" stroke-linecap="round" opacity="0.10"/>'
+            )
+            out.append(
+                f'    <line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{THEME["accent"]}" '
+                f'stroke-width="{rw:.1f}" stroke-linecap="round"/>'
+            )
+    out.append("  </g>")
 
-        # Layer-specific spatial cartography inside each isometric plate
-        if idx == 0:  # Contours + geodetic rings
-            for scale in (0.72, 0.48, 0.26):
-                ring = [
-                    iso_pt(-scale, -scale * 0.6, z, cx_stack, cy_base, ux, uy, vx, vy),
-                    iso_pt(scale * 0.6, -scale, z, cx_stack, cy_base, ux, uy, vx, vy),
-                    iso_pt(scale, scale * 0.4, z, cx_stack, cy_base, ux, uy, vx, vy),
-                    iso_pt(-scale * 0.3, scale * 0.8, z, cx_stack, cy_base, ux, uy, vx, vy),
-                ]
-                lines.append(
-                    f'  <polygon points="{fmt_pts(ring)}" fill="none" stroke="#64748B" stroke-width="0.8"/>'
-                )
-            tx, ty = iso_pt(0.25, 0.1, z, cx_stack, cy_base, ux, uy, vx, vy)
-            lines.append(f'  <ellipse cx="{tx:.1f}" cy="{ty:.1f}" rx="12" ry="5" stroke="{THEME["yellow"]}" stroke-width="1" fill="none"/>')
-            lines.append(f'  <ellipse cx="{tx:.1f}" cy="{ty:.1f}" rx="5" ry="2.2" stroke="{THEME["yellow"]}" stroke-width="1" fill="none"/>')
-        elif idx == 1:  # Hydrography (crimson branching streams)
-            branches = [
-                [(-0.75, -0.3), (-0.25, -0.1), (0.2, 0.25), (0.75, 0.55)],
-                [(-0.45, 0.55), (-0.05, 0.2), (0.2, 0.25)],
-                [(0.15, -0.65), (0.1, -0.15), (0.2, 0.25)],
-                [(0.45, -0.35), (0.48, 0.15), (0.75, 0.55)],
-            ]
-            for br in branches:
-                pts = [iso_pt(u, v, z, cx_stack, cy_base, ux, uy, vx, vy) for u, v in br]
-                lines.append(
-                    f'  <polyline points="{fmt_pts(pts)}" fill="none" stroke="{THEME["crimson"]}" stroke-width="1.2" opacity="0.9"/>'
-                )
-        elif idx == 2:  # Network mesh
-            net_edges = [
-                ((-0.8, -0.2), (0.8, 0.15)),
-                ((-0.5, 0.65), (0.55, -0.6)),
-                ((-0.2, -0.7), (0.35, 0.7)),
-                ((-0.65, 0.1), (0.1, -0.35)),
-            ]
-            for (u1, v1), (u2, v2) in net_edges:
-                p1 = iso_pt(u1, v1, z, cx_stack, cy_base, ux, uy, vx, vy)
-                p2 = iso_pt(u2, v2, z, cx_stack, cy_base, ux, uy, vx, vy)
-                lines.append(f'  <line x1="{p1[0]:.1f}" y1="{p1[1]:.1f}" x2="{p2[0]:.1f}" y2="{p2[1]:.1f}" stroke="#CBD5E1" stroke-width="0.9" opacity="0.7"/>')
-        elif idx == 3:  # Urban building footprints
-            for bu, bv, bs in [(-0.4, -0.2, 0.18), (0.05, -0.1, 0.22), (0.35, 0.2, 0.16), (-0.1, 0.35, 0.19), (0.45, -0.35, 0.14)]:
-                poly = [
-                    iso_pt(bu, bv, z, cx_stack, cy_base, ux, uy, vx, vy),
-                    iso_pt(bu + bs, bv, z, cx_stack, cy_base, ux, uy, vx, vy),
-                    iso_pt(bu + bs, bv + bs, z, cx_stack, cy_base, ux, uy, vx, vy),
-                    iso_pt(bu, bv + bs, z, cx_stack, cy_base, ux, uy, vx, vy),
-                ]
-                lines.append(f'  <polygon points="{fmt_pts(poly)}" fill="#E2E8F0" fill-opacity="0.35" stroke="#E2E8F0" stroke-width="0.7"/>')
-        elif idx == 4:  # Top AOI polygon + highlighted boundary
-            aoi = [
-                iso_pt(-0.55, -0.4, z, cx_stack, cy_base, ux, uy, vx, vy),
-                iso_pt(0.4, -0.55, z, cx_stack, cy_base, ux, uy, vx, vy),
-                iso_pt(0.65, 0.25, z, cx_stack, cy_base, ux, uy, vx, vy),
-                iso_pt(-0.2, 0.55, z, cx_stack, cy_base, ux, uy, vx, vy),
-            ]
-            lines.append(f'  <polygon points="{fmt_pts(aoi)}" fill="#FACC15" fill-opacity="0.14" stroke="{THEME["yellow"]}" stroke-width="1.3"/>')
-
-        # Left label beside each layer
-        lx, ly = iso_pt(-1.08, 0.3, z, cx_stack, cy_base, ux, uy, vx, vy)
-        lines.append(
-            f'  <text x="{lx - 4:.1f}" y="{ly + 2:.1f}" text-anchor="end" font-family="{FONT_MONO}" '
-            f'font-size="8" letter-spacing="0.8" fill="{THEME["text_muted"]}">{lname}</text>'
-        )
-
-    # Vertical datum alignment pins piercing all 5 layers
-    for pu, pv, pcol in [(0.25, 0.1, THEME["yellow"]), (-0.25, -0.15, THEME["crimson"]), (0.45, 0.25, THEME["cyan"])]:
-        bot = iso_pt(pu, pv, 0, cx_stack, cy_base, ux, uy, vx, vy)
-        top = iso_pt(pu, pv, 4 * dz + 16, cx_stack, cy_base, ux, uy, vx, vy)
-        lines.append(
-            f'  <line x1="{bot[0]:.1f}" y1="{bot[1]:.1f}" x2="{top[0]:.1f}" y2="{top[1]:.1f}" '
-            f'stroke="{pcol}" stroke-width="1" stroke-dasharray="2 2" opacity="0.85"/>'
-        )
-        lines.append(f'  <circle cx="{top[0]:.1f}" cy="{top[1]:.1f}" r="2.6" fill="{pcol}"/>')
-
-    lines.append("</svg>")
-    return "\n".join(lines)
-
-
-def build_pill_button(filename: str, label: str, width: int, primary: bool = False) -> str:
-    h = 36
-    fill = THEME["yellow"] if primary else THEME["surface"]
-    stroke = THEME["yellow"] if primary else THEME["border"]
-    tcol = THEME["yellow_dark"] if primary else THEME["text"]
-    weight = "700" if primary else "600"
-    svg = [
-        f'<svg viewBox="0 0 {width} {h}" width="{width}" height="{h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc(label)}">',
-        f'  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{h - 1.5}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.2"/>',
-        f'  <text x="{width / 2:.1f}" y="22.5" text-anchor="middle" font-family="{FONT_SANS}" font-size="13" font-weight="{weight}" fill="{tcol}">{esc(label)}</text>',
+    out += corner_reticles(w, h)
+    out += [
+        f'  <text x="34" y="34" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.4" '
+        f'fill="{THEME["text_dim"]}">QANDEEL-01 / README.md</text>',
+        f'  <text x="{w - 34}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.4" '
+        f'fill="{THEME["text_dim"]}">EPSG:4326 · {HOME[0]:.2f}° N {HOME[1]:.2f}° E</text>',
+        f'  <text x="{w / 2}" y="94" text-anchor="middle" font-family="{FONT_MONO}" font-size="28" '
+        f'font-weight="700" fill="{THEME["text"]}">Welcome to Qandeel&apos;s GitHub</text>',
+        f'  <text x="{w / 2}" y="122" text-anchor="middle" font-family="{FONT_MONO}" font-size="16" '
+        f'font-weight="700" fill="{THEME["accent"]}">&lt;/&gt;</text>',
+        f'  <text x="{w / 2}" y="146" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" '
+        f'letter-spacing="2.4" fill="{THEME["text_muted"]}">GEOINFORMATICS · GEOSPATIAL AI · FULL-STACK</text>',
         "</svg>",
     ]
-    return "\n".join(svg)
+    return "\n".join(out)
 
 
-def build_stats_svg(metrics: dict) -> str:
-    w, h = 900, 260
-    lines = card_shell(w, h, "On GitHub — Live Stats", "dots-stats")
-    lines.extend(
-        [
-            f'  <text x="30" y="38" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="{THEME["text"]}">On GitHub</text>',
-            f'  <text x="870" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="11" '
-            f'fill="{THEME["text_dim"]}">reprojected every night · {esc(metrics["gen_label"])}</text>',
-        ]
+# ---------------------------------------------------------------------------
+# Link chips + tech stack
+# ---------------------------------------------------------------------------
+
+def build_link_chip(label: str, highlight: bool = False) -> str:
+    w, h = chip_width(label) + 1, 28
+    return "\n".join([svg_open(w, h, label)] + chip(0.5, 0.5, label, highlight, h - 1) + ["</svg>"])
+
+
+def build_tech_svg() -> str:
+    w = 900
+    row_h, gap_x, gap_y = 28, 8, 10
+    h = len(TECH_ROWS) * (row_h + gap_y) - gap_y + 4
+    out = [svg_open(w, h, "Technologies: " + ", ".join(t for row in TECH_ROWS for t in row))]
+    y = 2.0
+    for row in TECH_ROWS:
+        total = sum(chip_width(t) for t in row) + gap_x * (len(row) - 1)
+        x = (w - total) / 2
+        for label in row:
+            out += chip(x, y, label)
+            x += chip_width(label) + gap_x
+        y += row_h + gap_y
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Locator globe (orthographic projection, animated pin + orbit)
+# ---------------------------------------------------------------------------
+
+def ortho(lat: float, lon: float, lat0: float, lon0: float, r: float, cx: float, cy: float):
+    phi, lam = math.radians(lat), math.radians(lon)
+    phi0, lam0 = math.radians(lat0), math.radians(lon0)
+    cosc = math.sin(phi0) * math.sin(phi) + math.cos(phi0) * math.cos(phi) * math.cos(lam - lam0)
+    x = r * math.cos(phi) * math.sin(lam - lam0)
+    y = r * (math.cos(phi0) * math.sin(phi) - math.sin(phi0) * math.cos(phi) * math.cos(lam - lam0))
+    return cx + x, cy - y, cosc >= 0
+
+
+def visible_runs(samples: list[tuple[float, float, bool]]) -> list[list[tuple[float, float]]]:
+    runs, cur = [], []
+    for x, y, vis in samples:
+        if vis:
+            cur.append((x, y))
+        elif cur:
+            runs.append(cur)
+            cur = []
+    if cur:
+        runs.append(cur)
+    return [r for r in runs if len(r) > 1]
+
+
+def build_locator_svg() -> str:
+    w, h = 300, 300
+    cx, cy, r = 150.0, 146.0, 104.0
+    lat0, lon0 = 18.0, 58.0
+    out = card_shell(w, h, f"Locator globe — {HOME[0]}° N, {HOME[1]}° E", "dots-globe")
+    out += corner_reticles(w, h)
+    out.append(
+        f'  <circle cx="{cx}" cy="{cy}" r="{r}" fill="#0E0E0E" stroke="#3A3A3A" stroke-width="1.2"/>'
     )
+    for lon in range(-180, 180, 20):
+        samples = [ortho(la, lon, lat0, lon0, r, cx, cy) for la in range(-90, 91, 3)]
+        for run in visible_runs(samples):
+            out.append(f'  <polyline points="{fmt_pts(run)}" stroke="#262626" stroke-width="0.8"/>')
+    for lat in range(-80, 81, 20):
+        samples = [ortho(lat, lo, lat0, lon0, r, cx, cy) for lo in range(-180, 181, 3)]
+        col = "#4A4A4A" if lat == 0 else "#262626"
+        for run in visible_runs(samples):
+            out.append(f'  <polyline points="{fmt_pts(run)}" stroke="{col}" stroke-width="0.8"/>')
 
-    tiles = [
-        (30, True, f'{metrics["year_total"]:,}', "contributions in", "the last year"),
-        (317, False, f'{metrics["best_month_count"]:,}', "most productive month,", metrics["best_month_label"]),
-        (604, False, f'{metrics["best_day_count"]:,}', "record for a single day,", metrics["best_day_label"]),
+    # Orbit ring around the globe with a moving satellite
+    orbit = f"M {cx - r - 22} {cy + 8} A {r + 22} 30 -14 1 1 {cx + r + 22} {cy - 8} A {r + 22} 30 -14 1 1 {cx - r - 22} {cy + 8} Z"
+    out += [
+        f'  <path d="{orbit}" stroke="#3A3A3A" stroke-width="0.9" stroke-dasharray="2 4"/>',
+        f'  <circle r="2.4" fill="{THEME["text"]}"><animateMotion dur="14s" repeatCount="indefinite" path="{orbit}"/></circle>',
     ]
 
-    for tx, is_yellow, num, line1, line2 in tiles:
-        bg = THEME["yellow"] if is_yellow else THEME["surface"]
-        stroke = THEME["yellow"] if is_yellow else THEME["border"]
-        num_col = THEME["yellow_dark"] if is_yellow else THEME["text"]
-        lbl_col = "#1E293B" if is_yellow else THEME["text_muted"]
-        lines.extend(
-            [
-                f'  <rect x="{tx}" y="58" width="266" height="122" rx="12" fill="{bg}" stroke="{stroke}" stroke-width="1.2"/>',
-                f'  <text x="{tx + 22}" y="114" font-family="{FONT_SANS}" font-size="42" font-weight="800" '
-                f'letter-spacing="-1" fill="{num_col}">{esc(num)}</text>',
-                f'  <text x="{tx + 22}" y="142" font-family="{FONT_MONO}" font-size="11" fill="{lbl_col}">{esc(line1)}</text>',
-                f'  <text x="{tx + 22}" y="159" font-family="{FONT_MONO}" font-size="11" fill="{lbl_col}">{esc(line2)}</text>',
-            ]
-        )
+    px, py, _ = ortho(HOME[0], HOME[1], lat0, lon0, r, cx, cy)
+    out += [
+        f'  <line x1="{px:.1f}" y1="{cy - r:.1f}" x2="{px:.1f}" y2="{cy + r:.1f}" stroke="#3A3A3A" stroke-dasharray="2 3"/>',
+        f'  <line x1="{cx - r:.1f}" y1="{py:.1f}" x2="{cx + r:.1f}" y2="{py:.1f}" stroke="#3A3A3A" stroke-dasharray="2 3"/>',
+        f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="none" stroke="{THEME["accent"]}" stroke-width="1.4">',
+        '    <animate attributeName="r" values="4;18" dur="2.4s" repeatCount="indefinite"/>',
+        '    <animate attributeName="opacity" values="0.9;0" dur="2.4s" repeatCount="indefinite"/>',
+        "  </circle>",
+        f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="3.6" fill="{THEME["accent"]}"/>',
+        f'  <text x="{w / 2}" y="{h - 26}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" '
+        f'letter-spacing="1.2" fill="{THEME["text_muted"]}">{HOME[0]:.2f}° N · {HOME[1]:.2f}° E</text>',
+        f'  <text x="26" y="30" font-family="{FONT_MONO}" font-size="9" letter-spacing="1.2" '
+        f'fill="{THEME["text_dim"]}">ORTHO · WGS84</text>',
+        "</svg>",
+    ]
+    return "\n".join(out)
 
-    # Bottom live telemetry bar (repos, stars, PRs, language composition)
+
+# ---------------------------------------------------------------------------
+# Stats
+# ---------------------------------------------------------------------------
+
+def build_stats_svg(metrics: dict) -> str:
+    w, h = 900, 262
     rs = metrics["repo_stats"]
-    lines.append(f'  <line x1="30" y1="198" x2="870" y2="198" stroke="{THEME["border_subtle"]}" stroke-width="1"/>')
-    lines.append(
-        f'  <text x="30" y="227" font-family="{FONT_MONO}" font-size="11" fill="{THEME["text_muted"]}">'
-        f'REPOS <tspan fill="{THEME["yellow"]}" font-weight="700">{rs["public_repos"]}</tspan>  ·  '
-        f'STARS <tspan fill="{THEME["text"]}" font-weight="700">{rs["stars"]}</tspan>  ·  '
-        f'OSS PRs <tspan fill="{THEME["text"]}" font-weight="700">4</tspan>  ·  '
-        f'FOLLOWERS <tspan fill="{THEME["text"]}" font-weight="700">{rs["followers"]}</tspan>'
-        "</text>"
-    )
+    out = card_shell(w, h, "On GitHub — Live Stats", "dots-stats")
+    out += card_title("On GitHub", f"SYNCED NIGHTLY · {metrics['gen_label'].upper()}", w)
 
-    # Stacked language distribution bar on right
-    bar_x, bar_y, bar_w, bar_h = 540, 214, 330, 8
+    # Panel A: stat list
+    ax, ay, aw, ah = 30, 58, 300, 138
+    out.append(f'  <rect x="{ax}" y="{ay}" width="{aw}" height="{ah}" rx="10" fill="{THEME["surface"]}" stroke="{THEME["border"]}"/>')
+    rows = [
+        ("Contributions (1y)", f'{metrics["year_total"]:,}'),
+        ("Public repos", str(rs["public_repos"])),
+        ("Stars earned", str(rs["stars"])),
+        ("Open-source PRs", str(len(OS_PRS))),
+        ("Followers", str(rs["followers"])),
+    ]
+    ry = ay + 28
+    for label, val in rows:
+        out += [
+            f'  <rect x="{ax + 18}" y="{ry - 7}" width="6" height="6" fill="#5E5E5E"/>',
+            f'  <text x="{ax + 32}" y="{ry}" font-family="{FONT_MONO}" font-size="11" fill="{THEME["text_muted"]}">{esc(label)}</text>',
+            f'  <text x="{ax + aw - 18}" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="12" '
+            f'font-weight="700" fill="{THEME["text"]}">{esc(val)}</text>',
+        ]
+        ry += 24
+
+    # Panel B: streak ring
+    bx, bw = 346, 208
+    out.append(f'  <rect x="{bx}" y="{ay}" width="{bw}" height="{ah}" rx="10" fill="{THEME["surface"]}" stroke="{THEME["border"]}"/>')
+    rcx, rcy, rr = bx + bw / 2, ay + 58, 34
+    streak = metrics["streak"]
+    longest = max(metrics["longest_streak"], 1)
+    frac = min(streak / longest, 1.0) if streak else 0.0
+    circ = 2 * math.pi * rr
+    out += [
+        f'  <circle cx="{rcx}" cy="{rcy}" r="{rr}" stroke="{THEME["border"]}" stroke-width="5"/>',
+        f'  <circle cx="{rcx}" cy="{rcy}" r="{rr}" stroke="{THEME["accent"]}" stroke-width="5" stroke-linecap="round" '
+        f'stroke-dasharray="{circ * frac:.1f} {circ:.1f}" transform="rotate(-90 {rcx} {rcy})"/>',
+        "  " + reticle(rcx, rcy - rr - 9, 3.5, "#5E5E5E"),
+        f'  <text x="{rcx}" y="{rcy + 9}" text-anchor="middle" font-family="{FONT_SANS}" font-size="26" '
+        f'font-weight="800" fill="{THEME["text"]}">{streak}</text>',
+        f'  <text x="{rcx}" y="{ay + ah - 18}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" '
+        f'letter-spacing="1.4" fill="{THEME["text_muted"]}">CURRENT STREAK · DAYS</text>',
+    ]
+
+    # Panel C: records
+    cx0, cw = 570, 300
+    tiles = [
+        (f'{metrics["longest_streak"]}', "longest streak (days)", "last 12 months", True),
+        (f'{metrics["best_month_count"]:,}', "best month", metrics["best_month_label"], False),
+        (f'{metrics["best_day_count"]:,}', "best single day", metrics["best_day_label"], False),
+    ]
+    out.append(f'  <rect x="{cx0}" y="{ay}" width="{cw}" height="{ah}" rx="10" fill="{THEME["surface"]}" stroke="{THEME["border"]}"/>')
+    ty = ay + 34
+    for num, l1, l2, hi in tiles:
+        out += [
+            f'  <text x="{cx0 + 20}" y="{ty + 4}" font-family="{FONT_SANS}" font-size="24" font-weight="800" '
+            f'fill="{THEME["accent"] if hi else THEME["text"]}">{esc(num)}</text>',
+            f'  <text x="{cx0 + 96}" y="{ty - 4}" font-family="{FONT_MONO}" font-size="10.5" fill="{THEME["text_soft"]}">{esc(l1)}</text>',
+            f'  <text x="{cx0 + 96}" y="{ty + 10}" font-family="{FONT_MONO}" font-size="9.5" fill="{THEME["text_dim"]}">{esc(l2)}</text>',
+        ]
+        ty += 40
+
+    # Bottom: language composition (grayscale ranks)
+    out.append(f'  <line x1="30" y1="214" x2="870" y2="214" stroke="{THEME["border_subtle"]}"/>')
+    out.append(
+        f'  <text x="30" y="241" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.4" '
+        f'fill="{THEME["text_dim"]}">LANGUAGE COMPOSITION · BY REPO SIZE</text>'
+    )
     top_langs = [l for l in rs["top_langs"] if l["pct"] >= 1.0][:3]
     lang_sum = sum(l["pct"] for l in top_langs) or 1.0
-    lines.extend(
-        [
-            "  <defs>",
-            f'    <clipPath id="lang-bar-clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4"/></clipPath>',
-            "  </defs>",
-            f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" fill="{THEME["surface"]}"/>',
-            '  <g clip-path="url(#lang-bar-clip)">',
+    bar_x, bar_y, bar_w, bar_h = 330, 230, 240, 8
+    out += [
+        f'  <defs><clipPath id="lang-bar-clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4"/></clipPath></defs>',
+        f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" fill="{THEME["surface"]}"/>',
+        '  <g clip-path="url(#lang-bar-clip)">',
+    ]
+    cur = float(bar_x)
+    for i, lang in enumerate(top_langs):
+        seg = (bar_x + bar_w - cur) if i == len(top_langs) - 1 else bar_w * lang["pct"] / lang_sum
+        out.append(f'    <rect x="{cur:.1f}" y="{bar_y}" width="{max(seg, 0):.1f}" height="{bar_h}" fill="{LANG_SHADES[i]}"/>')
+        cur += seg
+    out.append("  </g>")
+    lx = 600.0
+    for i, lang in enumerate(top_langs):
+        name = "Jupyter" if lang["name"] == "Jupyter Notebook" else lang["name"]
+        out += [
+            f'  <rect x="{lx:.1f}" y="230" width="8" height="8" fill="{LANG_SHADES[i]}"/>',
+            f'  <text x="{lx + 13:.1f}" y="238" font-family="{FONT_MONO}" font-size="9.5" fill="{THEME["text_muted"]}">{esc(name)} {lang["pct"]:.0f}%</text>',
         ]
+        lx += 92
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Elevation profile (daily contribution line graph as a terrain transect)
+# ---------------------------------------------------------------------------
+
+def build_profile_svg(metrics: dict) -> str:
+    w, h = 900, 300
+    recent = metrics["recent"]
+    out = card_shell(w, h, "Contribution elevation profile — last 6 weeks", "dots-profile")
+    out += corner_reticles(w, h)
+    out += card_title("Elevation Profile · last 6 weeks", "TRANSECT A–A′ · Z = CONTRIBUTIONS / DAY", w)
+    out.append(
+        '  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        '<line x1="0" y1="0" x2="0" y2="6" stroke="#2A2A2A" stroke-width="1.4"/></pattern></defs>'
     )
-    cur_x = float(bar_x)
-    for idx, lang in enumerate(top_langs):
-        seg_w = (bar_x + bar_w - cur_x) if idx == len(top_langs) - 1 else round(bar_w * (lang["pct"] / lang_sum), 1)
-        col = LANG_COLORS.get(lang["name"], "#94A3B8")
-        lines.append(
-            f'    <rect x="{cur_x:.1f}" y="{bar_y}" width="{max(seg_w, 0.0):.1f}" height="{bar_h}" fill="{col}"/>'
+
+    x0, x1, y_top, y_bot = 70.0, 862.0, 74.0, 236.0
+    counts = [c for _, c in recent]
+    vmax = max(max(counts, default=0), 4)
+    step = vmax / 4
+    for k in range(5):
+        val = step * k
+        y = y_bot - (y_bot - y_top) * k / 4
+        out.append(f'  <line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" stroke="{THEME["border_subtle"]}"/>')
+        out.append(
+            f'  <text x="{x0 - 10}" y="{y + 3:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="9" '
+            f'fill="{THEME["text_dim"]}">{val:.0f}</text>'
         )
-        cur_x += seg_w
-    lines.append("  </g>")
 
-    legend_x = 540.0
-    for lang in top_langs:
-        col = LANG_COLORS.get(lang["name"], "#94A3B8")
-        short_name = "Jupyter" if lang["name"] == "Jupyter Notebook" else lang["name"]
-        lines.append(f'  <circle cx="{legend_x + 3:.1f}" cy="239" r="3" fill="{col}"/>')
-        lines.append(
-            f'  <text x="{legend_x + 10:.1f}" y="242" font-family="{FONT_MONO}" font-size="9.5" '
-            f'fill="{THEME["text_dim"]}">{esc(short_name)} {lang["pct"]:.0f}%</text>'
+    n = max(len(recent) - 1, 1)
+    pts = [(x0 + (x1 - x0) * i / n, y_bot - (y_bot - y_top) * c / vmax) for i, (_, c) in enumerate(recent)]
+    if pts:
+        area = [(pts[0][0], y_bot)] + pts + [(pts[-1][0], y_bot)]
+        out.append(f'  <polygon points="{fmt_pts(area)}" fill="url(#hatch)"/>')
+        out.append(
+            f'  <polyline points="{fmt_pts(pts)}" stroke="{THEME["text"]}" stroke-width="1.6" stroke-linejoin="round"/>'
         )
-        legend_x += 112.0
+        for (x, y), (_, c) in zip(pts, recent):
+            if c > 0:
+                out.append(f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="2.4" fill="{THEME["bg"]}" stroke="{THEME["text"]}" stroke-width="1.2"/>')
 
-    lines.append("</svg>")
-    return "\n".join(lines)
+        peak_i = max(range(len(recent)), key=lambda i: recent[i][1])
+        if recent[peak_i][1] > 0:
+            px, py = pts[peak_i]
+            pd = dt.date.fromisoformat(recent[peak_i][0])
+            tag = f"PEAK {recent[peak_i][1]} · {pd.day} {MONTH_ABBR[pd.month - 1].upper()}"
+            anchor = "end" if px > 700 else "start"
+            dx = -8 if anchor == "end" else 8
+            out += [
+                f'  <line x1="{px:.1f}" y1="{py:.1f}" x2="{px:.1f}" y2="{y_top - 8:.1f}" stroke="{THEME["accent"]}" stroke-dasharray="2 2"/>',
+                f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{THEME["accent"]}"/>',
+                f'  <text x="{px + dx:.1f}" y="{y_top - 4:.1f}" text-anchor="{anchor}" font-family="{FONT_MONO}" '
+                f'font-size="9.5" font-weight="700" fill="{THEME["accent"]}">{esc(tag)}</text>',
+            ]
 
+    for i, (d_str, _) in enumerate(recent):
+        if i % 7 == 0 or i == len(recent) - 1:
+            d = dt.date.fromisoformat(d_str)
+            x = x0 + (x1 - x0) * i / n
+            out += [
+                f'  <line x1="{x:.1f}" y1="{y_bot}" x2="{x:.1f}" y2="{y_bot + 5}" stroke="#3A3A3A"/>',
+                f'  <text x="{x:.1f}" y="{y_bot + 18}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" '
+                f'fill="{THEME["text_dim"]}">{MONTH_ABBR[d.month - 1]} {d.day:02d}</text>',
+            ]
+    out += [
+        f'  <text x="{x0}" y="{h - 22}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{THEME["text_soft"]}">A</text>',
+        f'  <text x="{x1}" y="{h - 22}" text-anchor="end" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{THEME["text_soft"]}">A′</text>',
+        f'  <text x="{(x0 + x1) / 2}" y="{h - 22}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" '
+        f'letter-spacing="1.2" fill="{THEME["text_dim"]}">{sum(counts)} CONTRIBUTIONS ALONG TRANSECT</text>',
+        "</svg>",
+    ]
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# Terrain (isometric DEM of the last 26 weeks)
+# ---------------------------------------------------------------------------
 
 def build_terrain_svg(metrics: dict) -> str:
-    """Isometric 3D wireframe DEM generated from real 26w x 7d GitHub commits."""
     w, h = 900, 354
-    lines = card_shell(w, h, "Contribution Terrain — 3D Isometric DEM", "dots-terrain")
-    for rx, ry in [(16, 16), (w - 16, 16), (16, h - 16), (w - 16, h - 16)]:
-        lines.append("  " + reticle(rx, ry))
-
-    lines.extend(
-        [
-            f'  <text x="30" y="38" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="{THEME["text"]}">Contribution Terrain · DEM</text>',
-            f'  <text x="870" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" '
-            f'fill="{THEME["text_dim"]}">26W × 7D WIREFRAME ELEVATION · Z = COMMITS</text>',
-        ]
-    )
+    out = card_shell(w, h, "Contribution Terrain — 3D Isometric DEM", "dots-terrain")
+    out += corner_reticles(w, h)
+    out += card_title("Contribution Terrain · DEM", "26W × 7D WIREFRAME · Z = COMMITS", w)
 
     weeks = metrics["weeks"]
-    cols = len(weeks)  # 26
-    rows = 7
+    cols, rows = len(weeks), 7
     counts = [[(weeks[c][r]["count"] or 0) for r in range(rows)] for c in range(cols)]
     max_cnt = max(max(col) for col in counts) or 1
 
-    # Elevation scale using sqrt compression so moderate days remain visible beside spikes
     def elev(cnt: int) -> float:
-        if cnt <= 0:
-            return 0.0
-        return 6.0 + 54.0 * math.sqrt(cnt / max_cnt)
+        return 0.0 if cnt <= 0 else 6.0 + 54.0 * math.sqrt(cnt / max_cnt)
 
     cx, cy = 326.0, 224.0
     ux, uy, vx, vy = 14.5, 5.2, 18.0, 7.2
-
-    pts: list[list[tuple[float, float]]] = []
-    for c in range(cols):
-        col_pts = []
-        for r in range(rows):
-            u = c - (cols - 1) / 2.0
-            v = r - (rows - 1) / 2.0
-            col_pts.append(iso_pt(u, v, elev(counts[c][r]), cx, cy, ux, uy, vx, vy))
-        pts.append(col_pts)
-
-    # Subtle datum shadow footprint beneath terrain
-    shadow_corners = [
-        iso_pt(-(cols - 1) / 2.0, -(rows - 1) / 2.0, -14, cx, cy, ux, uy, vx, vy),
-        iso_pt((cols - 1) / 2.0, -(rows - 1) / 2.0, -14, cx, cy, ux, uy, vx, vy),
-        iso_pt((cols - 1) / 2.0, (rows - 1) / 2.0, -14, cx, cy, ux, uy, vx, vy),
-        iso_pt(-(cols - 1) / 2.0, (rows - 1) / 2.0, -14, cx, cy, ux, uy, vx, vy),
+    pts = [
+        [iso_pt(c - (cols - 1) / 2.0, r - (rows - 1) / 2.0, elev(counts[c][r]), cx, cy, ux, uy, vx, vy) for r in range(rows)]
+        for c in range(cols)
     ]
-    lines.append(
-        f'  <polygon points="{fmt_pts(shadow_corners)}" fill="#07090D" stroke="#1B2230" '
-        f'stroke-width="1" stroke-dasharray="3 3"/>'
-    )
 
-    # Painter's algorithm: draw quads back-to-front (increasing c + r)
-    quads: list[tuple[int, int, int]] = []
-    for c in range(cols - 1):
-        for r in range(rows - 1):
-            quads.append((c + r, c, r))
-    quads.sort()
+    half_c, half_r = (cols - 1) / 2.0, (rows - 1) / 2.0
+    shadow = [
+        iso_pt(-half_c, -half_r, -14, cx, cy, ux, uy, vx, vy),
+        iso_pt(half_c, -half_r, -14, cx, cy, ux, uy, vx, vy),
+        iso_pt(half_c, half_r, -14, cx, cy, ux, uy, vx, vy),
+        iso_pt(-half_c, half_r, -14, cx, cy, ux, uy, vx, vy),
+    ]
+    out.append(f'  <polygon points="{fmt_pts(shadow)}" fill="#070707" stroke="#222222" stroke-dasharray="3 3"/>')
 
+    quads = sorted((c + r, c, r) for c in range(cols - 1) for r in range(rows - 1))
     for _, c, r in quads:
-        p00 = pts[c][r]
-        p10 = pts[c + 1][r]
-        p11 = pts[c + 1][r + 1]
-        p01 = pts[c][r + 1]
-        local_max = max(counts[c][r], counts[c + 1][r], counts[c + 1][r + 1], counts[c][r + 1])
-
-        if local_max == 0:
-            stroke = "#1E2534"
-            fill = "#0D1017"
-            sw = "0.7"
-        elif local_max >= max_cnt * 0.65:
-            stroke = THEME["yellow"]
-            fill = "#1B180B"
-            sw = "1.15"
-        elif local_max >= max_cnt * 0.25:
-            stroke = "#CBD5E1"
-            fill = "#121722"
-            sw = "0.95"
+        quad = [pts[c][r], pts[c + 1][r], pts[c + 1][r + 1], pts[c][r + 1]]
+        local = max(counts[c][r], counts[c + 1][r], counts[c + 1][r + 1], counts[c][r + 1])
+        if local == 0:
+            stroke, fill, sw = "#222222", "#0C0C0C", "0.7"
+        elif local >= max_cnt * 0.65:
+            stroke, fill, sw = THEME["accent"], "#17150A", "1.15"
+        elif local >= max_cnt * 0.25:
+            stroke, fill, sw = "#D4D4D4", "#141414", "0.95"
         else:
-            stroke = "#64748B"
-            fill = "#0F131C"
-            sw = "0.8"
-
-        lines.append(
-            f'  <polygon points="{fmt_pts([p00, p10, p11, p01])}" fill="{fill}" '
-            f'fill-opacity="0.88" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
+            stroke, fill, sw = "#6B6B6B", "#101010", "0.8"
+        out.append(
+            f'  <polygon points="{fmt_pts(quad)}" fill="{fill}" fill-opacity="0.9" stroke="{stroke}" '
+            f'stroke-width="{sw}" stroke-linejoin="round"/>'
         )
 
-    # Vertical telemetry beams + glowing orbs on top 5 peaks (Image 2 signature!)
-    flat_days = []
-    for c in range(cols):
-        for r in range(rows):
-            cnt = weeks[c][r]["count"] or 0
-            if cnt > 0:
-                flat_days.append((cnt, c, r, weeks[c][r]["date"]))
-    flat_days.sort(reverse=True)
-
-    beam_colors = [THEME["yellow"], THEME["crimson"], THEME["cyan"], THEME["violet"], THEME["emerald"]]
-    # Keep peaks visually separated by at least 2 weeks when possible
-    chosen_peaks: list[tuple[int, int, int, str]] = []
-    for item in flat_days:
-        if all(abs(item[1] - p[1]) >= 2 for p in chosen_peaks):
-            chosen_peaks.append(item)
-        if len(chosen_peaks) == 5:
+    flat = sorted(
+        ((weeks[c][r]["count"] or 0, c, r, weeks[c][r]["date"]) for c in range(cols) for r in range(rows) if (weeks[c][r]["count"] or 0) > 0),
+        reverse=True,
+    )
+    peaks: list[tuple[int, int, int, str]] = []
+    for item in flat:
+        if all(abs(item[1] - p[1]) >= 2 for p in peaks):
+            peaks.append(item)
+        if len(peaks) == 5:
             break
-    if not chosen_peaks and flat_days:
-        chosen_peaks = flat_days[:3]
 
-    for idx, (cnt, c, r, d_str) in enumerate(chosen_peaks):
+    for idx, (cnt, c, r, d_str) in enumerate(peaks):
         px, py = pts[c][r]
-        bcol = beam_colors[idx % len(beam_colors)]
+        col = THEME["accent"] if idx == 0 else THEME["text_soft"]
         top_y = 66.0 + (idx % 2) * 16.0
-        lines.append(
-            f'  <line x1="{px:.1f}" y1="{py:.1f}" x2="{px:.1f}" y2="{top_y:.1f}" '
-            f'stroke="{bcol}" stroke-width="1.2" opacity="0.85"/>'
-        )
-        lines.append(f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="2.2" fill="{bcol}"/>')
-        lines.append(f'  <circle cx="{px:.1f}" cy="{top_y:.1f}" r="4.5" fill="{bcol}" opacity="0.25"/>')
-        lines.append(f'  <circle cx="{px:.1f}" cy="{top_y:.1f}" r="2.8" fill="{bcol}"/>')
+        out += [
+            f'  <line x1="{px:.1f}" y1="{py:.1f}" x2="{px:.1f}" y2="{top_y:.1f}" stroke="{col}" stroke-width="1" '
+            f'stroke-dasharray="{"0" if idx == 0 else "2 2"}" opacity="0.85"/>',
+            f'  <circle cx="{px:.1f}" cy="{py:.1f}" r="2.2" fill="{col}"/>',
+            f'  <circle cx="{px:.1f}" cy="{top_y:.1f}" r="2.8" fill="{col}"/>',
+        ]
         if idx < 3:
-            dt_obj = dt.date.fromisoformat(d_str)
-            tag = f"{cnt}c · {dt_obj.day} {MONTH_ABBR[dt_obj.month - 1]}"
-            lines.append(
-                f'  <text x="{px + 6:.1f}" y="{top_y + 3:.1f}" font-family="{FONT_MONO}" '
-                f'font-size="8.5" fill="{bcol}">{esc(tag)}</text>'
+            d = dt.date.fromisoformat(d_str)
+            out.append(
+                f'  <text x="{px + 6:.1f}" y="{top_y + 3:.1f}" font-family="{FONT_MONO}" font-size="8.5" '
+                f'fill="{col}">{cnt}c · {d.day} {MONTH_ABBR[d.month - 1]}</text>'
             )
 
-    # Axis labels on terrain edges
-    ax_left = iso_pt(-(cols - 1) / 2.0, (rows - 1) / 2.0 + 0.6, -14, cx, cy, ux, uy, vx, vy)
-    ax_right = iso_pt((cols - 1) / 2.0, (rows - 1) / 2.0 + 0.6, -14, cx, cy, ux, uy, vx, vy)
-    lines.append(
-        f'  <text x="{ax_left[0]:.1f}" y="{ax_left[1] + 10:.1f}" font-family="{FONT_MONO}" '
-        f'font-size="8.5" fill="{THEME["text_dim"]}">W-26</text>'
-    )
-    lines.append(
-        f'  <text x="{ax_right[0]:.1f}" y="{ax_right[1] + 10:.1f}" text-anchor="end" font-family="{FONT_MONO}" '
-        f'font-size="8.5" fill="{THEME["text_dim"]}">NOW · DAY 0-6</text>'
-    )
+    al = iso_pt(-half_c, half_r + 0.6, -14, cx, cy, ux, uy, vx, vy)
+    ar = iso_pt(half_c, half_r + 0.6, -14, cx, cy, ux, uy, vx, vy)
+    out += [
+        f'  <text x="{al[0]:.1f}" y="{al[1] + 10:.1f}" font-family="{FONT_MONO}" font-size="8.5" fill="{THEME["text_dim"]}">W-26</text>',
+        f'  <text x="{ar[0]:.1f}" y="{ar[1] + 10:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="8.5" fill="{THEME["text_dim"]}">NOW · DAY 0-6</text>',
+    ]
 
-    # Right telemetry panel
     px0, py0, pw, ph = 628, 62, 242, 266
-    lines.append(
-        f'  <rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="12" '
-        f'fill="{THEME["surface"]}" stroke="{THEME["border"]}" stroke-width="1.1"/>'
-    )
-    lines.append(
-        f'  <circle cx="{px0 + 20}" cy="{py0 + 25}" r="3.5" fill="{THEME["emerald"]}"/>'
-    )
-    lines.append(
-        f'  <text x="{px0 + 32}" y="{py0 + 29}" font-family="{FONT_MONO}" font-size="10.5" '
-        f'font-weight="700" letter-spacing="1.2" fill="{THEME["text"]}">TERRAIN TELEMETRY</text>'
-    )
-    lines.append(f'  <line x1="{px0 + 16}" y1="{py0 + 44}" x2="{px0 + pw - 16}" y2="{py0 + 44}" stroke="{THEME["border_subtle"]}"/>')
-
+    out += [
+        f'  <rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" rx="10" fill="{THEME["surface"]}" stroke="{THEME["border"]}"/>',
+        f'  <rect x="{px0 + 17}" y="{py0 + 21}" width="7" height="7" fill="{THEME["accent"]}"/>',
+        f'  <text x="{px0 + 32}" y="{py0 + 29}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" '
+        f'letter-spacing="1.2" fill="{THEME["text"]}">TERRAIN TELEMETRY</text>',
+        f'  <line x1="{px0 + 16}" y1="{py0 + 44}" x2="{px0 + pw - 16}" y2="{py0 + 44}" stroke="{THEME["border_subtle"]}"/>',
+    ]
     streak_label = "CURRENT STREAK" if metrics["streak"] > 0 else "LONGEST STREAK"
     streak_val = metrics["streak"] if metrics["streak"] > 0 else metrics["longest_streak"]
     stats_rows = [
-        ("PEAK ELEVATION", f"{max_cnt} commits", THEME["yellow"]),
+        ("PEAK ELEVATION", f"{max_cnt} commits", THEME["accent"]),
         ("6M VOLUME", f'{metrics["six_month_total"]:,} commits', THEME["text"]),
-        ("ACTIVE CELLS", f'{metrics["active_6m"]} / {metrics["total_cells_6m"]} d', THEME["cyan"]),
-        (streak_label, f"{streak_val} days", THEME["crimson"]),
+        ("ACTIVE CELLS", f'{metrics["active_6m"]} / {metrics["total_cells_6m"]} d', THEME["text"]),
+        (streak_label, f"{streak_val} days", THEME["text"]),
     ]
     ry = py0 + 72
     for label, val, col in stats_rows:
-        lines.append(f'  <text x="{px0 + 18}" y="{ry}" font-family="{FONT_MONO}" font-size="9.5" fill="{THEME["text_dim"]}">{label}</text>')
-        lines.append(f'  <text x="{px0 + pw - 18}" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{col}">{esc(val)}</text>')
+        out += [
+            f'  <text x="{px0 + 18}" y="{ry}" font-family="{FONT_MONO}" font-size="9.5" fill="{THEME["text_dim"]}">{label}</text>',
+            f'  <text x="{px0 + pw - 18}" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" '
+            f'font-weight="700" fill="{col}">{esc(val)}</text>',
+        ]
         ry += 32
-
-    lines.append(f'  <line x1="{px0 + 16}" y1="{py0 + 196}" x2="{px0 + pw - 16}" y2="{py0 + 196}" stroke="{THEME["border_subtle"]}"/>')
-    lines.append(f'  <text x="{px0 + 18}" y="{py0 + 216}" font-family="{FONT_MONO}" font-size="9" fill="{THEME["text_dim"]}">ELEVATION RAMP</text>')
-
-    ramp_items = [("DATUM", "#1E2534"), ("LOW", "#64748B"), ("MID", "#CBD5E1"), ("PEAK", THEME["yellow"])]
+    out += [
+        f'  <line x1="{px0 + 16}" y1="{py0 + 196}" x2="{px0 + pw - 16}" y2="{py0 + 196}" stroke="{THEME["border_subtle"]}"/>',
+        f'  <text x="{px0 + 18}" y="{py0 + 216}" font-family="{FONT_MONO}" font-size="9" fill="{THEME["text_dim"]}">ELEVATION RAMP</text>',
+    ]
     rx_cur = px0 + 18
-    for rname, rcol in ramp_items:
-        lines.append(f'  <rect x="{rx_cur}" y="{py0 + 226}" width="10" height="10" rx="2" fill="{rcol}"/>')
-        lines.append(f'  <text x="{rx_cur + 14}" y="{py0 + 234}" font-family="{FONT_MONO}" font-size="8.5" fill="{THEME["text_muted"]}">{rname}</text>')
+    for name, col in [("DATUM", "#222222"), ("LOW", "#6B6B6B"), ("MID", "#D4D4D4"), ("PEAK", THEME["accent"])]:
+        out += [
+            f'  <rect x="{rx_cur}" y="{py0 + 226}" width="10" height="10" rx="2" fill="{col}"/>',
+            f'  <text x="{rx_cur + 14}" y="{py0 + 234}" font-family="{FONT_MONO}" font-size="8.5" fill="{THEME["text_muted"]}">{name}</text>',
+        ]
         rx_cur += 52
+    out += [
+        f'  <text x="{px0 + 18}" y="{py0 + 254}" font-family="{FONT_MONO}" font-size="8.5" fill="{THEME["text_dim"]}">PROJ: ISO-30° · SQRT Z-SCALE</text>',
+        "</svg>",
+    ]
+    return "\n".join(out)
 
-    lines.append(
-        f'  <text x="{px0 + 18}" y="{py0 + 254}" font-family="{FONT_MONO}" font-size="8.5" '
-        f'fill="{THEME["text_dim"]}">PROJ: ISO-30° · SQRT Z-SCALE</text>'
-    )
-    lines.append("</svg>")
-    return "\n".join(lines)
 
+# ---------------------------------------------------------------------------
+# Heatmap raster
+# ---------------------------------------------------------------------------
 
 def build_heatmap_svg(metrics: dict) -> str:
     w, h = 900, 294
-    lines = card_shell(w, h, "6-Month Contribution Heatmap", "dots-heat")
-
-    lines.append(
-        f'  <text x="30" y="38" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="{THEME["text"]}">'
-        f'<tspan fill="{THEME["yellow"]}">{metrics["six_month_total"]:,}</tspan> contributions in the last 6 months</text>'
+    out = card_shell(w, h, "6-Month Contribution Heatmap", "dots-heat")
+    out += card_title(
+        f'<tspan fill="{THEME["accent"]}">{metrics["six_month_total"]:,}</tspan> contributions · last 6 months',
+        "RASTER · CELL = COMMITS / DAY",
+        w,
     )
-    lines.append(
-        f'  <text x="870" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" '
-        f'fill="{THEME["text_dim"]}">RASTER MATRIX · CELL = COMMITS / DAY</text>'
-    )
-
     weeks = metrics["weeks"]
     x0, y0 = 76, 74
     step_x, step_y = 30, 26
     cell_w, cell_h = 24, 21
 
-    # Day-of-week labels
-    for r, dname in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        lines.append(
+    for r, name in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+        out.append(
             f'  <text x="64" y="{y0 + r * step_y + 14}" text-anchor="end" font-family="{FONT_MONO}" '
-            f'font-size="9.5" fill="{THEME["text_dim"]}">{dname}</text>'
+            f'font-size="9.5" fill="{THEME["text_dim"]}">{name}</text>'
         )
-
-    # Month labels when a column starts a new month
     last_month = None
     for c, col in enumerate(weeks):
-        first_date = dt.date.fromisoformat(col[0]["date"])
-        if first_date.month != last_month and c < len(weeks) - 1:
-            lines.append(
+        first = dt.date.fromisoformat(col[0]["date"])
+        if first.month != last_month and c < len(weeks) - 1:
+            out.append(
                 f'  <text x="{x0 + c * step_x}" y="62" font-family="{FONT_MONO}" font-size="10" '
-                f'fill="{THEME["text_muted"]}">{MONTH_ABBR[first_date.month - 1]}</text>'
+                f'fill="{THEME["text_muted"]}">{MONTH_ABBR[first.month - 1]}</text>'
             )
-            last_month = first_date.month
+            last_month = first.month
 
     for c, col in enumerate(weeks):
         for r, cell in enumerate(col):
@@ -891,119 +948,116 @@ def build_heatmap_svg(metrics: dict) -> str:
             lvl = cell["level"]
             if cnt > 0 and lvl == 0:
                 lvl = 1
-            bg = THEME["heat"][min(max(lvl, 0), 4)]
-            cx = x0 + c * step_x
-            cy = y0 + r * step_y
-            stroke = "#2A2410" if lvl == 1 else ("#1C2230" if lvl == 0 else bg)
-            lines.append(
-                f'  <rect x="{cx}" y="{cy}" width="{cell_w}" height="{cell_h}" rx="4" '
-                f'fill="{bg}" stroke="{stroke}" stroke-width="0.8"/>'
-            )
+            lvl = min(max(lvl, 0), 4)
+            bg = THEME["heat"][lvl]
+            x, y = x0 + c * step_x, y0 + r * step_y
+            stroke = "#222222" if lvl == 0 else bg
+            out.append(f'  <rect x="{x}" y="{y}" width="{cell_w}" height="{cell_h}" rx="3" fill="{bg}" stroke="{stroke}" stroke-width="0.8"/>')
             if cnt > 0:
-                tcol = THEME["yellow_dark"] if lvl >= 3 else "#FDE68A"
-                fsize = "9" if cnt < 100 else "7.5"
-                lines.append(
-                    f'  <text x="{cx + cell_w / 2:.1f}" y="{cy + 14}" text-anchor="middle" '
-                    f'font-family="{FONT_MONO}" font-size="{fsize}" font-weight="700" fill="{tcol}">{cnt}</text>'
+                tcol = THEME["on_accent"] if lvl >= 3 else THEME["text"]
+                size = "9" if cnt < 100 else "7.5"
+                out.append(
+                    f'  <text x="{x + cell_w / 2:.1f}" y="{y + 14}" text-anchor="middle" font-family="{FONT_MONO}" '
+                    f'font-size="{size}" font-weight="700" fill="{tcol}">{cnt}</text>'
                 )
 
-    lines.append(
-        f'  <text x="76" y="274" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_dim"]}">contributions per day</text>'
-    )
-    lines.append(
-        f'  <text x="716" y="274" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_dim"]}">Less</text>'
-    )
+    out += [
+        f'  <text x="76" y="274" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_dim"]}">contributions per day</text>',
+        f'  <text x="716" y="274" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_dim"]}">less</text>',
+    ]
     for i, col in enumerate(THEME["heat"]):
-        lines.append(f'  <rect x="{726 + i * 18}" y="264" width="12" height="12" rx="3" fill="{col}"/>')
-    lines.append(
-        f'  <text x="822" y="274" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_dim"]}">more</text>'
-    )
-    lines.append("</svg>")
-    return "\n".join(lines)
+        out.append(f'  <rect x="{726 + i * 18}" y="264" width="12" height="12" rx="2" fill="{col}"/>')
+    out += [
+        f'  <text x="822" y="274" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_dim"]}">more</text>',
+        "</svg>",
+    ]
+    return "\n".join(out)
 
+
+# ---------------------------------------------------------------------------
+# Dossier: architecture stack + shipped systems
+# ---------------------------------------------------------------------------
 
 def build_dossier_svg() -> str:
     w, h = 900, 404
-    lines = card_shell(w, h, "Spatial Stack & Shipped Systems", "dots-dossier")
-    for rx, ry in [(16, 16), (w - 16, 16), (16, h - 16), (w - 16, h - 16)]:
-        lines.append("  " + reticle(rx, ry))
+    out = card_shell(w, h, "Spatial Stack & Shipped Systems", "dots-dossier")
+    out += corner_reticles(w, h)
+    out += card_title("Spatial Stack &amp; Shipped Systems", "ARCHITECTURE LAYERS · FIG. 02", w)
 
-    lines.extend(
-        [
-            f'  <text x="30" y="38" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="{THEME["text"]}">Spatial Stack &amp; Shipped Systems</text>',
-            f'  <text x="870" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{THEME["text_dim"]}">ARCHITECTURE LAYERS · FIG. 02</text>',
-        ]
-    )
-
-    # Left: Exploded 4-layer architecture stack
     cx_s, cy_s = 132.0, 294.0
     dz = 52.0
     ux, uy, vx, vy = 44.0, 15.0, 44.0, 15.0
-    arch_layers = [
-        ("L1 · FULL-STACK", "Python · React · Node · TS", "#64748B"),
-        ("L2 · GEODESY & GIS", "SIGMA · WiFi CSI · leafmap · QGIS", THEME["cyan"]),
-        ("L3 · EO & VISION", "GDAL · GeoTIFF · TensorFlow · SAM", THEME["crimson"]),
-        ("L4 · NEURAL & 3D", "NeRF · Scene Change · PyTorch", THEME["yellow"]),
+    layers = [
+        ("L1 · FULL-STACK", "Python · React · Node · TS", "#5E5E5E"),
+        ("L2 · GEODESY & GIS", "SIGMA · WiFi CSI · leafmap · QGIS", "#8A8A8A"),
+        ("L3 · EO & VISION", "GDAL · GeoTIFF · TensorFlow · SAM", "#D4D4D4"),
+        ("L4 · NEURAL & 3D", "NeRF · Scene Change · PyTorch", THEME["accent"]),
     ]
-
     for cu, cv in [(-1, -1), (1, 1)]:
         b = iso_pt(cu, cv, 0, cx_s, cy_s, ux, uy, vx, vy)
         t = iso_pt(cu, cv, 3 * dz, cx_s, cy_s, ux, uy, vx, vy)
-        lines.append(f'  <line x1="{b[0]:.1f}" y1="{b[1]:.1f}" x2="{t[0]:.1f}" y2="{t[1]:.1f}" stroke="#1F2636" stroke-dasharray="2 3"/>')
-
-    for i, (lname, ldesc, lcol) in enumerate(arch_layers):
+        out.append(f'  <line x1="{b[0]:.1f}" y1="{b[1]:.1f}" x2="{t[0]:.1f}" y2="{t[1]:.1f}" stroke="#262626" stroke-dasharray="2 3"/>')
+    for i, (name, desc, col) in enumerate(layers):
         z = i * dz
-        corners = [
-            iso_pt(-1, -1, z, cx_s, cy_s, ux, uy, vx, vy),
-            iso_pt(1, -1, z, cx_s, cy_s, ux, uy, vx, vy),
-            iso_pt(1, 1, z, cx_s, cy_s, ux, uy, vx, vy),
-            iso_pt(-1, 1, z, cx_s, cy_s, ux, uy, vx, vy),
-        ]
-        lines.append(
-            f'  <polygon points="{fmt_pts(corners)}" fill="{THEME["surface"]}" fill-opacity="0.92" stroke="{lcol}" stroke-width="1.2"/>'
-        )
+        corners = [iso_pt(a, b, z, cx_s, cy_s, ux, uy, vx, vy) for a, b in [(-1, -1), (1, -1), (1, 1), (-1, 1)]]
+        out.append(f'  <polygon points="{fmt_pts(corners)}" fill="{THEME["surface"]}" fill-opacity="0.92" stroke="{col}" stroke-width="1.2"/>')
         anchor = iso_pt(1, 0, z, cx_s, cy_s, ux, uy, vx, vy)
-        tx = 214.0
-        ty = anchor[1]
-        lines.append(f'  <line x1="{anchor[0]:.1f}" y1="{ty:.1f}" x2="{tx - 6:.1f}" y2="{ty:.1f}" stroke="#334155" stroke-width="1"/>')
-        lines.append(f'  <circle cx="{anchor[0]:.1f}" cy="{ty:.1f}" r="2.3" fill="{lcol}"/>')
-        lines.append(f'  <text x="{tx}" y="{ty - 2:.1f}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{lcol}">{esc(lname)}</text>')
-        lines.append(f'  <text x="{tx}" y="{ty + 12:.1f}" font-family="{FONT_MONO}" font-size="9.5" fill="{THEME["text_muted"]}">{esc(ldesc)}</text>')
+        tx, ty = 214.0, anchor[1]
+        out += [
+            f'  <line x1="{anchor[0]:.1f}" y1="{ty:.1f}" x2="{tx - 6:.1f}" y2="{ty:.1f}" stroke="#3A3A3A"/>',
+            f'  <circle cx="{anchor[0]:.1f}" cy="{ty:.1f}" r="2.3" fill="{col}"/>',
+            f'  <text x="{tx}" y="{ty - 2:.1f}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="{col}">{esc(name)}</text>',
+            f'  <text x="{tx}" y="{ty + 12:.1f}" font-family="{FONT_MONO}" font-size="9.5" fill="{THEME["text_muted"]}">{esc(desc)}</text>',
+        ]
 
-    # Divider
-    lines.append(f'  <line x1="406" y1="62" x2="406" y2="344" stroke="{THEME["border_subtle"]}" stroke-width="1"/>')
-
-    # Right: Shipped systems + OSS PRs
-    lines.append(f'  <text x="428" y="76" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{THEME["text_dim"]}">SHIPPED SYSTEMS</text>')
+    out.append(f'  <line x1="406" y1="62" x2="406" y2="344" stroke="{THEME["border_subtle"]}"/>')
+    out.append(
+        f'  <text x="428" y="76" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.2" '
+        f'fill="{THEME["text_dim"]}">SHIPPED SYSTEMS</text>'
+    )
     py = 96
-    for pname, dot_col, pdesc in PROJECTS:
-        lines.append(f'  <circle cx="433" cy="{py}" r="3.2" fill="{dot_col}"/>')
-        lines.append(f'  <text x="444" y="{py + 3.5}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{THEME["text"]}">{esc(pname)}</text>')
-        lines.append(f'  <text x="444" y="{py + 18}" font-family="{FONT_SANS}" font-size="11.5" fill="{THEME["text_muted"]}">{esc(pdesc)}</text>')
+    for name, hi, desc in PROJECTS:
+        out += [
+            f'  <rect x="430" y="{py - 3}" width="6" height="6" fill="{THEME["accent"] if hi else "#5E5E5E"}"/>',
+            f'  <text x="444" y="{py + 3.5}" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{THEME["text"]}">{esc(name)}</text>',
+            f'  <text x="444" y="{py + 18}" font-family="{FONT_SANS}" font-size="11.5" fill="{THEME["text_muted"]}">{esc(desc)}</text>',
+        ]
         py += 36
 
-    lines.append(f'  <text x="428" y="318" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.2" fill="{THEME["text_dim"]}">OPEN SOURCE PRs</text>')
+    out.append(
+        f'  <text x="428" y="318" font-family="{FONT_MONO}" font-size="10" letter-spacing="1.2" fill="{THEME["text_dim"]}">OPEN SOURCE PRs</text>'
+    )
     ox = 428
     for repo, pr in OS_PRS:
         label = f"{repo} · {pr}"
         pw = int(len(label) * 5.7 + 14)
-        lines.append(f'  <rect x="{ox}" y="326" width="{pw}" height="22" rx="6" fill="{THEME["surface"]}" stroke="{THEME["border"]}"/>')
-        lines.append(f'  <text x="{ox + pw / 2:.1f}" y="340.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" fill="#CBD5E1">{esc(label)}</text>')
+        out += [
+            f'  <rect x="{ox}" y="326" width="{pw}" height="22" rx="5" fill="{THEME["surface"]}" stroke="{THEME["border"]}"/>',
+            f'  <text x="{ox + pw / 2:.1f}" y="340.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" fill="{THEME["text_soft"]}">{esc(label)}</text>',
+        ]
         ox += pw + 7
 
-    # Bottom status bar
-    lines.append(f'  <line x1="30" y1="362" x2="870" y2="362" stroke="{THEME["border_subtle"]}"/>')
-    lines.append(f'  <circle cx="38" cy="382" r="4" fill="{THEME["emerald"]}"/>')
-    lines.append(
+    out += [
+        f'  <line x1="30" y1="362" x2="870" y2="362" stroke="{THEME["border_subtle"]}"/>',
+        f'  <circle cx="38" cy="382" r="4" fill="{THEME["accent"]}"><animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/></circle>',
         f'  <text x="50" y="385" font-family="{FONT_MONO}" font-size="10.5" fill="{THEME["text_muted"]}">'
         f'STATUS: <tspan fill="{THEME["text"]}" font-weight="700">BUILDING</tspan> · '
-        f'Open to Geospatial AI &amp; Research Collaborations · qandeelf.2003@gmail.com</text>'
-    )
-    lines.append(
-        f'  <text x="870" y="385" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_dim"]}">2024 → present</text>'
-    )
-    lines.append("</svg>")
-    return "\n".join(lines)
+        f'Open to Geospatial AI &amp; Research Collaborations · qandeelf.2003@gmail.com</text>',
+        f'  <text x="870" y="385" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_dim"]}">2024 → present</text>',
+        "</svg>",
+    ]
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+
+LINKS = {
+    "btn-site.svg": ("Website", True),
+    "btn-linkedin.svg": ("LinkedIn", False),
+    "btn-x.svg": ("X", False),
+    "btn-email.svg": ("Email", False),
+    "btn-github.svg": ("GitHub", False),
+}
 
 
 def main() -> None:
@@ -1017,16 +1071,16 @@ def main() -> None:
 
     outputs = {
         "hero.svg": build_hero_svg(),
+        "locator.svg": build_locator_svg(),
+        "tech.svg": build_tech_svg(),
         "github-stats.svg": build_stats_svg(metrics),
+        "profile.svg": build_profile_svg(metrics),
         "terrain.svg": build_terrain_svg(metrics),
         "heatmap.svg": build_heatmap_svg(metrics),
         "spatial-dossier.svg": build_dossier_svg(),
-        "btn-site.svg": build_pill_button("btn-site.svg", "qandeel-fatima.vercel.app", 198, primary=True),
-        "btn-linkedin.svg": build_pill_button("btn-linkedin.svg", "LinkedIn", 98),
-        "btn-x.svg": build_pill_button("btn-x.svg", "X  @saturndxst", 142),
-        "btn-email.svg": build_pill_button("btn-email.svg", "Email", 84),
-        "btn-github.svg": build_pill_button("btn-github.svg", "GitHub  @Qandeel-01", 164),
     }
+    for name, (label, hi) in LINKS.items():
+        outputs[name] = build_link_chip(label, hi)
 
     for name, content in outputs.items():
         (ASSETS_DIR / name).write_text(content, encoding="utf-8", newline="\n")

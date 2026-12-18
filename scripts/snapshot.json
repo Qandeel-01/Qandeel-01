@@ -1,43 +1,8 @@
 {
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-18",
   "username": "Qandeel-01",
-  "year_total": 187,
+  "year_total": 254,
   "days": [
-    {
-      "date": "2025-12-07",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-08",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-09",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-10",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-11",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-12",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-13",
-      "count": 0,
-      "level": 0
-    },
     {
       "date": "2025-12-14",
       "count": 0,
@@ -1030,12 +995,12 @@
     },
     {
       "date": "2026-06-30",
-      "count": 1,
-      "level": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-01",
-      "count": 3,
+      "count": 4,
       "level": 2
     },
     {
@@ -1065,12 +1030,12 @@
     },
     {
       "date": "2026-07-07",
-      "count": 1,
-      "level": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-08",
-      "count": 5,
+      "count": 6,
       "level": 3
     },
     {
@@ -1090,17 +1055,17 @@
     },
     {
       "date": "2026-07-12",
-      "count": 2,
+      "count": 1,
       "level": 1
     },
     {
       "date": "2026-07-13",
-      "count": 10,
+      "count": 9,
       "level": 4
     },
     {
       "date": "2026-07-14",
-      "count": 9,
+      "count": 11,
       "level": 4
     },
     {
@@ -1120,13 +1085,13 @@
     },
     {
       "date": "2026-07-18",
-      "count": 3,
-      "level": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-07-19",
-      "count": 0,
-      "level": 0
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-07-20",
@@ -1240,12 +1205,12 @@
     },
     {
       "date": "2026-08-11",
-      "count": 1,
-      "level": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-08-12",
-      "count": 5,
+      "count": 6,
       "level": 3
     },
     {
@@ -1850,30 +1815,61 @@
     },
     {
       "date": "2026-12-11",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-12-12",
       "count": 0,
       "level": 0
+    },
+    {
+      "date": "2026-12-13",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-12-14",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-12-15",
+      "count": 27,
+      "level": 4
+    },
+    {
+      "date": "2026-12-16",
+      "count": 11,
+      "level": 4
+    },
+    {
+      "date": "2026-12-17",
+      "count": 21,
+      "level": 4
+    },
+    {
+      "date": "2026-12-18",
+      "count": 6,
+      "level": 3
     }
   ],
   "repo_stats": {
-    "public_repos": 22,
+    "public_repos": 21,
     "followers": 5,
-    "stars": 10,
+    "stars": 9,
     "top_langs": [
       {
-        "name": "JavaScript",
-        "pct": 64.3
-      },
-      {
         "name": "Jupyter Notebook",
-        "pct": 23.8
+        "pct": 63.2
       },
       {
         "name": "Python",
-        "pct": 11.6
+        "pct": 30.9
       },
       {
-        "name": "HTML",
-        "pct": 0.3
+        "name": "JavaScript",
+        "pct": 5.1
       }
     ]
   }
