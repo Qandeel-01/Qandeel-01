@@ -254,6 +254,7 @@
   <text x="838.0" y="192" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0A0A0A">21</text>
   <rect x="826" y="204" width="24" height="21" rx="3" fill="#5E5E5E" stroke="#5E5E5E" stroke-width="0.8"/>
   <text x="838.0" y="218" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#F5F5F5">7</text>
+  <rect x="826" y="230" width="24" height="21" rx="3" fill="#161616" stroke="#222222" stroke-width="0.8"/>
   <text x="76" y="274" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B6B6B">contributions per day</text>
   <text x="716" y="274" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B6B6B">less</text>
   <rect x="726" y="264" width="12" height="12" rx="2" fill="#161616"/>
