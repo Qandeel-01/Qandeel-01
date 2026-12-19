@@ -55,10 +55,10 @@ Hey there! I'm **Qandeel Fatima**, a Geoinformatics &amp; Geospatial AI engineer
 <summary>Recent GitHub Activity</summary>
 
 <!--START_SECTION:activity-->
-1. 💪 Opened PR [#9](https://github.com/Qandeel-01/Athire/pull/9) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
-2. 🎉 Merged PR [#8](https://github.com/Qandeel-01/Athire/pull/8) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
-3. 💪 Opened PR [#8](https://github.com/Qandeel-01/Athire/pull/8) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
-4. 🎉 Merged PR [#7](https://github.com/Qandeel-01/Athire/pull/7) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
+1. 🎉 Merged PR [#2](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr/pull/2) in [Qandeel-01/wildfire-firms-sentinel2-dnbr](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr)
+2. 💪 Opened PR [#2](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr/pull/2) in [Qandeel-01/wildfire-firms-sentinel2-dnbr](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr)
+3. ❌ Closed PR [#1](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr/pull/1) in [Qandeel-01/wildfire-firms-sentinel2-dnbr](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr)
+4. 💪 Opened PR [#1](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr/pull/1) in [Qandeel-01/wildfire-firms-sentinel2-dnbr](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr)
 5. 💪 Opened PR [#7](https://github.com/Qandeel-01/Athire/pull/7) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
 <!--END_SECTION:activity-->
 
