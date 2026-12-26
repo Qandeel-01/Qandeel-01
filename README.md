@@ -55,11 +55,11 @@ Hey there! I'm **Qandeel Fatima**, a Geoinformatics &amp; Geospatial AI engineer
 <summary>Recent GitHub Activity</summary>
 
 <!--START_SECTION:activity-->
-1. 🎉 Merged PR [#2](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr/pull/2) in [Qandeel-01/wildfire-firms-sentinel2-dnbr](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr)
-2. 💪 Opened PR [#2](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr/pull/2) in [Qandeel-01/wildfire-firms-sentinel2-dnbr](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr)
-3. ❌ Closed PR [#1](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr/pull/1) in [Qandeel-01/wildfire-firms-sentinel2-dnbr](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr)
-4. 💪 Opened PR [#1](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr/pull/1) in [Qandeel-01/wildfire-firms-sentinel2-dnbr](https://github.com/Qandeel-01/wildfire-firms-sentinel2-dnbr)
-5. 💪 Opened PR [#7](https://github.com/Qandeel-01/Athire/pull/7) in [Qandeel-01/Athire](https://github.com/Qandeel-01/Athire)
+1. 🎉 Merged PR [#3](https://github.com/Qandeel-01/situAID/pull/3) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+2. 💪 Opened PR [#3](https://github.com/Qandeel-01/situAID/pull/3) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+3. 🎉 Merged PR [#2](https://github.com/Qandeel-01/situAID/pull/2) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+4. 💪 Opened PR [#2](https://github.com/Qandeel-01/situAID/pull/2) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+5. 🎉 Merged PR [#1](https://github.com/Qandeel-01/situAID/pull/1) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
 <!--END_SECTION:activity-->
 
 </details>
