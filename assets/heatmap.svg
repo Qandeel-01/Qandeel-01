@@ -255,6 +255,7 @@
   <rect x="826" y="152" width="24" height="21" rx="3" fill="#161616" stroke="#222222" stroke-width="0.8"/>
   <rect x="826" y="178" width="24" height="21" rx="3" fill="#161616" stroke="#222222" stroke-width="0.8"/>
   <rect x="826" y="204" width="24" height="21" rx="3" fill="#161616" stroke="#222222" stroke-width="0.8"/>
+  <rect x="826" y="230" width="24" height="21" rx="3" fill="#161616" stroke="#222222" stroke-width="0.8"/>
   <text x="76" y="274" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B6B6B">contributions per day</text>
   <text x="716" y="274" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B6B6B">less</text>
   <rect x="726" y="264" width="12" height="12" rx="2" fill="#161616"/>
