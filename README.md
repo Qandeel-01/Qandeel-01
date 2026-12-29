@@ -55,11 +55,11 @@ Hey there! I'm **Qandeel Fatima**, a Geoinformatics &amp; Geospatial AI engineer
 <summary>Recent GitHub Activity</summary>
 
 <!--START_SECTION:activity-->
-1. 🎉 Merged PR [#6](https://github.com/Qandeel-01/situAID/pull/6) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
-2. 💪 Opened PR [#6](https://github.com/Qandeel-01/situAID/pull/6) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
-3. 🎉 Merged PR [#5](https://github.com/Qandeel-01/situAID/pull/5) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
-4. 💪 Opened PR [#5](https://github.com/Qandeel-01/situAID/pull/5) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
-5. 🎉 Merged PR [#4](https://github.com/Qandeel-01/situAID/pull/4) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+1. 🎉 Merged PR [#7](https://github.com/Qandeel-01/situAID/pull/7) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+2. 💪 Opened PR [#7](https://github.com/Qandeel-01/situAID/pull/7) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+3. 🎉 Merged PR [#6](https://github.com/Qandeel-01/situAID/pull/6) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+4. 💪 Opened PR [#6](https://github.com/Qandeel-01/situAID/pull/6) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
+5. 🎉 Merged PR [#5](https://github.com/Qandeel-01/situAID/pull/5) in [Qandeel-01/situAID](https://github.com/Qandeel-01/situAID)
 <!--END_SECTION:activity-->
 
 </details>
