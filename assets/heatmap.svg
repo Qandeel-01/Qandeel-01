@@ -6,7 +6,7 @@
   </defs>
   <rect x="0.75" y="0.75" width="898.5" height="292.5" rx="14" fill="#0A0A0A" stroke="#262626" stroke-width="1.5"/>
   <rect x="1.5" y="1.5" width="897" height="291" rx="13" fill="url(#dots-heat)" opacity="0.8"/>
-  <text x="30" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="0.4" fill="#F5F5F5"><tspan fill="#FACC15">264</tspan> contributions · last 6 months</text>
+  <text x="30" y="38" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" letter-spacing="0.4" fill="#F5F5F5"><tspan fill="#FACC15">267</tspan> contributions · last 6 months</text>
   <text x="870" y="37" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.2" fill="#6B6B6B">RASTER · CELL = COMMITS / DAY</text>
   <text x="64" y="114" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#6B6B6B">Mon</text>
   <text x="64" y="166" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#6B6B6B">Wed</text>
@@ -249,7 +249,9 @@
   <text x="838.0" y="88" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#F5F5F5">5</text>
   <rect x="826" y="100" width="24" height="21" rx="3" fill="#5E5E5E" stroke="#5E5E5E" stroke-width="0.8"/>
   <text x="838.0" y="114" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#F5F5F5">8</text>
-  <rect x="826" y="126" width="24" height="21" rx="3" fill="#161616" stroke="#222222" stroke-width="0.8"/>
+  <rect x="826" y="126" width="24" height="21" rx="3" fill="#333333" stroke="#333333" stroke-width="0.8"/>
+  <text x="838.0" y="140" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#F5F5F5">3</text>
+  <rect x="826" y="152" width="24" height="21" rx="3" fill="#161616" stroke="#222222" stroke-width="0.8"/>
   <text x="76" y="274" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B6B6B">contributions per day</text>
   <text x="716" y="274" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6B6B6B">less</text>
   <rect x="726" y="264" width="12" height="12" rx="2" fill="#161616"/>
